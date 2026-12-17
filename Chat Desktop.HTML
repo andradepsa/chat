@@ -2804,6 +2804,7 @@
       const quotaWarnedRef = useRef(false);
       const autoReconnectAtRef = useRef(new Map());
       const silentPendingRef = useRef(new Set());
+      const offlineGraceRef = useRef(new Map());
 
       // Conexões pendentes: feedback na lista de conversas + timeout com aviso.
       const markPending = (pid, silent) => {
@@ -3525,6 +3526,7 @@
         conn.on('open', () => {
           console.log('PeerJS: conexão de dados aberta com', conn.peer);
           clearPending(conn.peer);
+          clearTimeout(offlineGraceRef.current.get(conn.peer)); offlineGraceRef.current.delete(conn.peer);
           if (pendingConnectionsRef.current.get(conn.peer) === conn) pendingConnectionsRef.current.delete(conn.peer);
           connHealthRef.current.set(conn, { lastPong: Date.now() });
           connectionsRef.current.forEach((c) => {
@@ -3660,13 +3662,21 @@
             const deadPeer = match ? match[1] : null;
             if (deadPeer) {
               const wasSilent = silentPendingRef.current.has(deadPeer);
-              setConnections((prev) => prev.filter((c) => c.peer !== deadPeer));
               clearPending(deadPeer);
-              if (!wasSilent) {
-                endCall(deadPeer, 'voice');
-                endCall(deadPeer, 'video');
-                notify('Contato ' + getContactName(deadPeer) + ' está offline.', 'error');
-              }
+              // Carencia de 10s: queda momentanea nao vira erro nem some da
+              // lista. Se voltar nesse prazo, nada acontece; se nao voltar,
+              // ai sim sai da lista e avisa, sem tom de erro.
+              clearTimeout(offlineGraceRef.current.get(deadPeer));
+              offlineGraceRef.current.set(deadPeer, setTimeout(() => {
+                offlineGraceRef.current.delete(deadPeer);
+                if (connectionsRef.current.some((c) => c.peer === deadPeer && c.open)) return;
+                setConnections((prev) => prev.filter((c) => c.peer !== deadPeer));
+                if (!wasSilent) {
+                  endCall(deadPeer, 'voice');
+                  endCall(deadPeer, 'video');
+                  notify('Contato ' + getContactName(deadPeer) + ' ficou offline.', 'info');
+                }
+              }, 10000));
             } else {
               notify('Usuário offline.', 'error');
             }
