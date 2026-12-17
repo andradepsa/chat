@@ -3035,7 +3035,7 @@
               console.warn('App: conexão sem resposta (heartbeat) — encerrando', conn.peer);
               try { conn.close(); } catch (err) { /* já fechada */ }
               removeConnection(conn);
-              notify('Conexão com ' + getContactName(conn.peer) + ' perdida (sem resposta).', 'error');
+              // Sem aviso vermelho: o contato aparece offline na lista e a reconexao automatica cuida do resto.
               return;
             }
             try { conn.send({ type: 'ping' }); } catch (err) { /* canal morto */ }
