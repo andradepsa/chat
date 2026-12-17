@@ -1148,7 +1148,7 @@
     // divida/recole mensagens — a remontagem dele pode corromper bytes quando
     // várias transferências grandes são intercaladas.
     const CHUNK_SIZE = 8 * 1024;
-    const MAX_FILE_SIZE = 200 * 1024 * 1024;
+    const MAX_FILE_SIZE = 25 * 1024 * 1024;
     const MAX_PERSISTED_MESSAGES = 3000;
     const PENDING_TRANSFER_TIMEOUT_MS = 90000;
     const MAX_TOASTS = 5;
@@ -1478,7 +1478,7 @@
               return;
             }
             if (blob.size > MAX_FILE_SIZE) {
-              notify('Áudio grande demais para enviar (máx. 200 MB).', 'error');
+              notify('Áudio grande demais para enviar (máx. 25 MB).', 'error');
               return;
             }
             onRecordingComplete(blob, targetContactRef.current);
@@ -3937,7 +3937,7 @@
           return;
         }
         if (file.size > MAX_FILE_SIZE) {
-          notify('Arquivo muito grande (máx. 200 MB).', 'error');
+          notify('Arquivo muito grande (máx. 25 MB).', 'error');
           return;
         }
         if (file.size > 50 * 1024 * 1024) {

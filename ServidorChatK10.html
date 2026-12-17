@@ -505,7 +505,7 @@
           const idKey = data.type === 'file-start' ? 'fileId' : 'audioId';
           const size = Number(data[sizeKey]);
           if (!data[idKey] || String(data[idKey]).length > 160 ||
-              !Number.isSafeInteger(size) || size < 0 || size > 200 * 1024 * 1024) return;
+              !Number.isSafeInteger(size) || size < 0 || size > 25 * 1024 * 1024) return;
           setStats(prev => ({ ...prev, messagesReceived: prev.messagesReceived + 1 }));
           distributeMessage(data, sourceConn.peer);
         }
