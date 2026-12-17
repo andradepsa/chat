@@ -1822,6 +1822,29 @@
       const messagesEndRef = useRef(null);
       const emojiPanelRef = useRef(null);
       const messageInputRef = useRef(null);
+      // Offline por mais de 10s some da lista de conversas; volta sozinho
+      // ao reconectar ou receber mensagem. Historico nao e apagado.
+      const [offlineHidden, setOfflineHidden] = useState(() => new Set());
+      const offlineTimersRef = useRef(new Map());
+      useEffect(() => {
+        const openPeers = new Set(connections.filter((c) => c.open).map((c) => c.peer));
+        const pendingSet = new Set(pendingPeers || []);
+        (visiblePeers || []).forEach((pid) => {
+          if (openPeers.has(pid) || pendingSet.has(pid)) {
+            clearTimeout(offlineTimersRef.current.get(pid));
+            offlineTimersRef.current.delete(pid);
+            setOfflineHidden((prev) => {
+              if (!prev.has(pid)) return prev;
+              const next = new Set(prev); next.delete(pid); return next;
+            });
+          } else if (!offlineTimersRef.current.has(pid)) {
+            offlineTimersRef.current.set(pid, setTimeout(() => {
+              offlineTimersRef.current.delete(pid);
+              setOfflineHidden((prev) => new Set(prev).add(pid));
+            }, 10000));
+          }
+        });
+      }, [connections, pendingPeers, visiblePeers]);
 
       const conversationPeers = useMemo(() => {
         const list = [];
@@ -1859,8 +1882,8 @@
         Object.keys(historyLatest)
           .sort((a, b) => historyLatest[b] - historyLatest[a])
           .forEach((peer) => list.push({ peer, open: false, history: true }));
-        return list;
-      }, [connections, pendingPeers, messages, visiblePeers, selectedContact]);
+        return list.filter((item) => !offlineHidden.has(item.peer));
+      }, [connections, pendingPeers, messages, visiblePeers, selectedContact, offlineHidden]);
 
       const targetConnected =
         !!selectedContact && connections.some((c) => c.peer === selectedContact && c.open);
