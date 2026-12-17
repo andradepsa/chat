@@ -1567,7 +1567,7 @@
           setIdError('ID é obrigatório');
           isValid = false;
         } else if (!isValidPeerIdFormat(id)) {
-          setIdError('ID inválido: use 6 caracteres (letras e números, sem I, L, O, 0 e 1)');
+          setIdError('ID inválido: use 10 caracteres (letras e números, sem I, L, O, 0 e 1)');
           isValid = false;
         } else if (id === ownId) {
           setIdError('Este é o seu próprio ID');
@@ -1623,7 +1623,7 @@
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: '140px' }}>
                 <input
                   type="text"
-                  placeholder="ID do contato (6 caracteres)"
+                  placeholder="ID do contato (10 caracteres)"
                   value={newPeerId}
                   maxLength={10}
                   onChange={(e) => setNewPeerId(e.target.value.toUpperCase())}
