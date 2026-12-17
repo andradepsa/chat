@@ -3420,7 +3420,14 @@
             } else {
               setServerStatus((prev) => (prev === 'connecting' ? 'offline' : prev));
             }
-            notify('Erro de conexão PeerJS: ' + (err && err.type ? err.type : 'desconhecido'), 'error');
+            // Queda de rede/servidor (comum com a pagina ociosa) nao vira
+            // erro na tela: o estado offline ja mostra e a reconexao
+            // automatica cuida do resto.
+            if (err && ['network', 'server-error', 'socket-error', 'socket-closed'].indexOf(err.type) !== -1) {
+              console.warn('PeerJS: queda de rede, reconectando...', err.type);
+            } else {
+              notify('Erro de conexão: ' + (err && err.type ? err.type : 'desconhecido'), 'error');
+            }
           }
         });
 
