@@ -4549,5 +4549,19 @@
     //
     // FIM
   </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script></body>
+<script>
+if ("serviceWorker" in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloadingForUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (hadController && !reloadingForUpdate) { reloadingForUpdate = true; window.location.reload(); }
+  });
+  navigator.serviceWorker.register("sw.js").then(function (reg) {
+    var check = function () { reg.update().catch(function () {}); };
+    check();
+    setInterval(check, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  }).catch(function () {});
+}
+</script></body>
 </html>

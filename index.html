@@ -88,7 +88,21 @@ const make=(tag,className,text)=>{const el=document.createElement(tag);if(classN
 document.getElementById("cta").append(...buttons.map(([text,href,kind])=>{const a=make("a","btn "+kind,text);a.href=href;return a;}));
 document.getElementById("cards").append(...cards.map(([title,text])=>{const card=make("div","panel card");card.append(make("h3","",title),make("p","",text));return card;}));
 document.getElementById("steps").append(...steps.map(text=>make("li","",text)));
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+
+if ("serviceWorker" in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloadingForUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (hadController && !reloadingForUpdate) { reloadingForUpdate = true; window.location.reload(); }
+  });
+  navigator.serviceWorker.register("sw.js").then(function (reg) {
+    var check = function () { reg.update().catch(function () {}); };
+    check();
+    setInterval(check, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  }).catch(function () {});
+}
+
 </script>
 </body>
 </html>
