@@ -1803,7 +1803,8 @@
       connectToPeer,
       notify,
       pendingPeers,
-      visiblePeers
+      visiblePeers,
+      cancelTransfer
     }) => {
       const messagesEndRef = useRef(null);
       const emojiPanelRef = useRef(null);
@@ -1920,6 +1921,11 @@
       };
 
       const deleteMessage = (messageId) => {
+        const target = messages.find((msg) => msg.id === messageId);
+        if (target && target.sending) {
+          const tid = target.fileId || target.audioId;
+          if (tid && cancelTransfer) cancelTransfer(tid);
+        }
         revokeMessageUrls(messages.filter((msg) => msg.id === messageId));
         setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
       };
@@ -2915,6 +2921,8 @@
       // intercalar loops de chunks (a intercalação de mensagens grandes
       // corrompia arquivos de forma intermitente no transporte).
       const sendQueuesRef = useRef(new Map());
+      const cancelledTransfersRef = useRef(new Set());
+      const cancelTransfer = (tid) => { cancelledTransfersRef.current.add(tid); };
       const queueSend = (conn, task) => {
         const prev = sendQueuesRef.current.get(conn) || Promise.resolve();
         const run = prev.then(() => task());
@@ -2962,6 +2970,7 @@
         };
 
         queueSend(conn, async () => {
+          if (cancelledTransfersRef.current.has(transferId)) { cancelledTransfersRef.current.delete(transferId); return; }
           if (!conn || !conn.open) {
             failTransfer('Conexão perdida com ' + getContactName(conn.peer) + ' durante o envio.');
             return;
@@ -2996,6 +3005,7 @@
             let lastProgress = 0;
             let backpressureSince = 0;
             while (offset < total) {
+              if (cancelledTransfersRef.current.has(transferId)) { cancelledTransfersRef.current.delete(transferId); try { conn.send({ type: 'transfer-cancel', id: transferId, reason: 'Envio cancelado pelo remetente.' }); } catch (err) { /* conexão morta */ } return; }
               if (!conn || !conn.open) {
                 failTransfer('Conexão perdida com ' + getContactName(conn.peer) + ' durante o envio.');
                 return;
@@ -4112,6 +4122,7 @@
               notify={notify}
               pendingPeers={pendingPeers}
               visiblePeers={visiblePeers}
+              cancelTransfer={cancelTransfer}
             />
           )}
 
