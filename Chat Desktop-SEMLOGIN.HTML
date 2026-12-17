@@ -2591,9 +2591,14 @@
       }, []);
 
       const notify = (text, kind, durationMs) => {
-        const id = 't' + (++toastSeqRef.current);
         const message = String(text || '');
-        setToasts((prev) => [...prev.slice(-(MAX_TOASTS - 1)), { id, text: message, kind: kind || 'info' }]);
+        // Pagina oculta/ociosa (celular parado): nao acumula avisos para
+        // despejar na tela quando a pessoa voltar. Chamada recebida tem
+        // banner proprio e nao passa por aqui.
+        if (typeof document !== 'undefined' && document.hidden) return;
+        const id = 't' + (++toastSeqRef.current);
+        // Mesmo aviso repetido substitui o anterior, nunca empilha.
+        setToasts((prev) => [...prev.filter((t) => t.text !== message).slice(-(MAX_TOASTS - 1)), { id, text: message, kind: kind || 'info' }]);
         // Instruções longas (ex.: câmera/microfone) ficam tempo suficiente
         // para ler; o botão × fecha antes, se a pessoa quiser.
         const duration = durationMs || (kind === 'error' ? (message.length > 110 ? 15000 : 8000) : 5000);
