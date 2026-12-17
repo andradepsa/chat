@@ -1815,7 +1815,9 @@
       notify,
       pendingPeers,
       visiblePeers,
-      cancelTransfer
+      cancelTransfer,
+      contacts,
+      onAddContact
     }) => {
       const messagesEndRef = useRef(null);
       const emojiPanelRef = useRef(null);
@@ -2190,6 +2192,26 @@
                         >
                           <i className={'fas ' + (isSendingVideo ? 'fa-video-slash' : 'fa-video')}></i>
                         </button>
+                        {!(contacts || []).some((c) => c.peerId === item.peer) && item.peer !== 'AAAAAAAAAA' && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              const suggested = getContactName(item.peer);
+                              const typed = window.prompt('Nome do contato:', suggested === item.peer ? '' : suggested);
+                              if (typed === null) return;
+                              const cleanName = typed.trim();
+                              if (!cleanName) { notify('Escreva um nome para salvar o contato.', 'error'); return; }
+                              onAddContact(cleanName, item.peer);
+                              notify('Contato ' + cleanName + ' salvo na agenda.', 'success');
+                            }}
+                            style={{ padding: '4px', background: '#2196F3', width: '30px', height: '30px', borderRadius: '50%', border: 'none', color: 'white', cursor: 'pointer' }}
+                            title="Adicionar contato"
+                            aria-label="Adicionar contato"
+                            data-testid="add-contact-button"
+                          >
+                            <i className="fas fa-user-plus"></i>
+                          </button>
+                        )}
                       </div>
                     </div>
                   );
@@ -4446,6 +4468,8 @@
               pendingPeers={pendingPeers}
               visiblePeers={visiblePeers}
               cancelTransfer={cancelTransfer}
+              contacts={contacts}
+              onAddContact={addContact}
             />
           )}
 
