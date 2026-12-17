@@ -254,8 +254,8 @@
 
       const saveId = () => {
         const clean = editableId.trim().toUpperCase();
-        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(clean)) {
-          alert("ID inválido: use 6 caracteres (letras e números, sem I, L, O, 0 e 1), igual aos chats.");
+        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10}$/.test(clean)) {
+          alert("ID inválido: use 10 caracteres (letras e números, sem I, L, O, 0 e 1), igual aos chats.");
           return;
         }
         if (clean !== peerId) {
