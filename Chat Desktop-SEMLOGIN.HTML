@@ -1311,15 +1311,15 @@
         throw err;
       }
       if (kind === 'voice') {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
         return { stream: requireMediaTracks(stream, 'voice'), audioOnly: false, videoError: null };
       }
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 }, facingMode: 'user' }, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
         return { stream: requireMediaTracks(stream, 'video'), audioOnly: false, videoError: null };
       } catch (videoError) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
           return { stream: requireMediaTracks(stream, 'voice'), audioOnly: true, videoError };
         } catch (audioError) {
           audioError.videoError = videoError;
