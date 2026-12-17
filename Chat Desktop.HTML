@@ -3027,8 +3027,24 @@
               connHealthRef.current.set(conn, health);
             }
             if (typeof document !== 'undefined' && document.hidden) {
-              // Aba oculta: timers sao estrangulados; nao encerra canal bom.
-              health.lastPong = now;
+              // Aba oculta/ociosa: nao encerra, mas marca para conferir na volta.
+              health.wasHidden = true;
+              return;
+            }
+            if (health.wasHidden) {
+              // Voltou do ocioso: pinga ja e da 6s para responder. Sem
+              // resposta, e conexao zumbi (online na tela, morta por baixo):
+              // encerra para a reconexao automatica refazer de verdade.
+              health.wasHidden = false;
+              health.returnedAt = now;
+              try { conn.send({ type: 'ping' }); } catch (err) { /* canal morto */ }
+              return;
+            }
+            if (health.returnedAt && health.lastPong < health.returnedAt && now - health.returnedAt > 6000) {
+              console.warn('App: conexao zumbi apos ocioso — encerrando para reconectar', conn.peer);
+              health.returnedAt = 0;
+              try { conn.close(); } catch (err) { /* ja fechada */ }
+              removeConnection(conn);
               return;
             }
             if (now - health.lastPong > 45000) {
@@ -3040,7 +3056,7 @@
             }
             try { conn.send({ type: 'ping' }); } catch (err) { /* canal morto */ }
           });
-        }, 12000);
+        }, 5000);
         return () => clearInterval(iv);
       }, []);
 
