@@ -1825,6 +1825,8 @@
       // Offline por mais de 10s some da lista de conversas; volta sozinho
       // ao reconectar ou receber mensagem. Historico nao e apagado.
       const [offlineHidden, setOfflineHidden] = useState(() => new Set());
+      const [addContactFor, setAddContactFor] = useState(null);
+      const [addContactName, setAddContactName] = useState('');
       const offlineTimersRef = useRef(new Map());
       useEffect(() => {
         const openPeers = new Set(connections.filter((c) => c.open).map((c) => c.peer));
@@ -2220,12 +2222,8 @@
                             onClick={(e) => {
                               e.stopPropagation();
                               const suggested = getContactName(item.peer);
-                              const typed = window.prompt('Nome do contato:', suggested === item.peer ? '' : suggested);
-                              if (typed === null) return;
-                              const cleanName = typed.trim();
-                              if (!cleanName) { notify('Escreva um nome para salvar o contato.', 'error'); return; }
-                              onAddContact(cleanName, item.peer);
-                              notify('Contato ' + cleanName + ' salvo na agenda.', 'success');
+                              setAddContactName(suggested === item.peer ? '' : suggested);
+                              setAddContactFor(item.peer);
                             }}
                             style={{ padding: '0', background: '#2196F3', width: '30px', height: '30px', minWidth: '30px', flex: '0 0 30px', borderRadius: '50%', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                             title="Adicionar contato"
@@ -2406,6 +2404,19 @@
               </div>
             </div>
           </div>
+          {addContactFor && (
+            <div className="incoming-call-overlay" onClick={() => setAddContactFor(null)}>
+              <div className="incoming-call-card" role="dialog" aria-modal="true" aria-label="Adicionar contato" data-testid="add-contact-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '360px', width: '90%' }}>
+                <h3 style={{ margin: '0 0 6px' }}>Adicionar contato</h3>
+                <p style={{ margin: '0 0 14px', opacity: 0.75, fontSize: '13px' }}>ID: {addContactFor}</p>
+                <input type="text" autoFocus value={addContactName} maxLength={MAX_NAME_LEN} onChange={(e) => setAddContactName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setAddContactFor(null); }} placeholder="Nome do contato" aria-label="Nome do contato" data-testid="add-contact-name" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', borderRadius: '10px', border: '1px solid #ccc', fontSize: '16px', marginBottom: '16px' }} />
+                <div className="incoming-call-actions">
+                  <button type="button" className="incoming-call-reject" onClick={() => setAddContactFor(null)}>Cancelar</button>
+                  <button type="button" className="incoming-call-accept" data-testid="add-contact-save" onClick={() => { const cleanName = addContactName.trim(); if (!cleanName) { notify('Escreva um nome para salvar o contato.', 'error'); return; } onAddContact(cleanName, addContactFor); notify('Contato ' + cleanName + ' salvo na agenda.', 'success'); setAddContactFor(null); }}>Salvar contato</button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       );
     };
