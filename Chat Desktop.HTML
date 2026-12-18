@@ -4388,13 +4388,10 @@
             </div>
           </div>
 
-          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap', fontSize:'12px', opacity:0.85, margin:'4px 0' }}>
-            {googleConnected === true && <span>🟢 Google conectado{googleEmail ? ' — ' + googleEmail : ''} · agenda sendo guardada</span>}
-            {googleConnected === false && <span>🟠 Google desconectado — a agenda não está sendo guardada no Drive</span>}
-            {googleConnected === null && <span>⚪ Verificando conexão com o Google…</span>}
-            {googleConnected === false && onReconnectGoogle && (
-              <button type="button" onClick={onReconnectGoogle} data-testid="google-reconnect-button" style={{ fontSize:'12px', padding:'2px 10px' }}>Reconectar</button>
-            )}
+          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', margin:'4px 0' }}>
+            {googleConnected === true && <span title={"Connected to Google" + (googleEmail ? " (" + googleEmail + ")" : "") + ". Your contacts are being saved."} aria-label="Connected to Google. Your contacts are being saved." style={{ fontSize:'14px', cursor:'default' }}>🟢</span>}
+            {googleConnected === false && <span title="Not connected to Google. Your contacts are not being saved. Click to reconnect." aria-label="Not connected to Google. Click to reconnect." onClick={onReconnectGoogle} style={{ fontSize:'14px', cursor:'pointer' }}>🟡</span>}
+            {googleConnected === null && <span title="Checking your Google connection..." aria-label="Checking your Google connection" style={{ fontSize:'14px', cursor:'default' }}>⚪</span>}
           </div>
 
           {syncStatus && (
