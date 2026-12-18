@@ -39,20 +39,47 @@
     }
     .header-buttons {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 6px;
     }
     .header-button {
-      background: none;
-      border: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
       color: white;
-      font-size: 18px;
+      font-size: 15px;
+      line-height: 1;
       cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 4px;
+      height: 34px;
+      min-width: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+      transition: background-color .15s ease;
     }
     .header-button:hover {
-      background-color: rgba(255,255,255,0.15);
+      background-color: rgba(255,255,255,0.25);
     }
+    .header-status {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      font-size: 14px;
+      line-height: 1;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-sizing: border-box;
+      cursor: pointer;
+      user-select: none;
+    }
+    .header-status:hover { background-color: rgba(255,255,255,0.25); }
     .user-info-container {
       background-color: white;
       padding: 15px;
@@ -4313,8 +4340,8 @@
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
             <div className="header-buttons">
-              <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'13px' }}>Server</a>
-              <span data-testid="google-connection-status" role="status" title={googleConnected ? "Connected to Google. Your contacts are being saved. Double click to disconnect." : "Not connected to Google. Your contacts are not being saved. Double click to connect."} aria-label={googleConnected ? "Connected to Google" : "Not connected to Google"} onDoubleClick={() => { if (googleConnected) { if (window.confirm("Disconnect from Google?")) onDisconnect(); } else if (onReconnectGoogle) onReconnectGoogle(); }} style={{ cursor:'pointer', fontSize:'14px', display:'inline-flex', alignItems:'center', gap:'6px', padding:'6px 10px' }}>{googleConnected ? '🟢' : '🟡'} Google</span>
+              <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'14px' }}>Server</a>
+              <span data-testid="google-connection-status" role="status" title={googleConnected ? "Connected to Google. Your contacts are being saved. Double click to disconnect." : "Not connected to Google. Your contacts are not being saved. Double click to connect."} aria-label={googleConnected ? "Connected to Google" : "Not connected to Google"} onDoubleClick={() => { if (googleConnected) { if (window.confirm("Disconnect from Google?")) onDisconnect(); } else if (onReconnectGoogle) onReconnectGoogle(); }} className="header-status">{googleConnected ? '🟢' : '🟡'} Google</span>
               <button
                 onClick={() => setShowContacts(true)}
                 className="header-button"
