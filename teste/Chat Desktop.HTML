@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Chat K10 — Login Google</title>
+  <title>Chat K10 — Google Login</title>
 <meta name="robots" content="noindex,follow">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
   <style>
@@ -1135,10 +1135,10 @@
         if (this.state.error) {
           return (
             <div className="error-message">
-              <h1>Erro na aplicação</h1>
+              <h1>Application error</h1>
               <p>{this.state.error && this.state.error.message ? this.state.error.message : String(this.state.error)}</p>
               <p>Verifique o console do navegador para mais detalhes.</p>
-              <button onClick={() => window.location.reload()}>Tentar novamente</button>
+              <button onClick={() => window.location.reload()}>Try again</button>
             </div>
           );
         }
@@ -1673,7 +1673,7 @@
     //
     // FIM
 
-    // ### 4. Tela de Gerenciamento de Contatos
+    // ### 4. Tela de Gerenciamento de Contacts
     // ContactsScreen: adicionar, remover e selecionar contatos.
     // Correções: validação completa do formulário (nome obrigatório, ID com 6
     // caracteres do alfabeto válido, sem duplicatas, sem o próprio ID),
@@ -1692,26 +1692,26 @@
         const id = newPeerId.trim().toUpperCase();
 
         if (!name) {
-          setNameError('Nome é obrigatório');
+          setNameError('Name is required');
           isValid = false;
         } else if (name.length > MAX_NAME_LEN) {
-          setNameError('Nome muito longo (máx. ' + MAX_NAME_LEN + ' caracteres)');
+          setNameError('Name too long (max. ' + MAX_NAME_LEN + ' characters)');
           isValid = false;
         } else {
           setNameError('');
         }
 
         if (!id) {
-          setIdError('ID é obrigatório');
+          setIdError('ID is required');
           isValid = false;
         } else if (!isValidPeerIdFormat(id)) {
-          setIdError('ID inválido: use 10 caracteres (letras e números, sem I, L, O, 0 e 1)');
+          setIdError('Invalid ID: use 10 characters (letters and numbers, without I, L, O, 0 and 1)');
           isValid = false;
         } else if (id === ownId) {
-          setIdError('Este é o seu próprio ID');
+          setIdError('This is your own ID');
           isValid = false;
         } else if (contacts.some((c) => c.peerId === id)) {
-          setIdError('Já existe um contato com este ID');
+          setIdError('A contact with this ID already exists');
           isValid = false;
         } else {
           setIdError('');
@@ -1739,20 +1739,20 @@
 
       return (
         <div className="contacts-screen">
-          <button className="back-button" onClick={onBack}>← Voltar</button>
-          <h2>Lista de Contatos</h2>
+          <button className="back-button" onClick={onBack}>← Back</button>
+          <h2>Contacts</h2>
 
           <form className="contact-form" onSubmit={handleAddContact} noValidate>
             <div className="contact-form-row">
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: '140px' }}>
                 <input
                   type="text"
-                  placeholder="Nome do contato"
+                  placeholder="Contact name"
                   value={newName}
                   maxLength={MAX_NAME_LEN + 10}
                   onChange={(e) => setNewName(e.target.value)}
                   style={{ borderColor: nameError ? 'red' : '#ddd' }}
-                  aria-label="Nome do contato"
+                  aria-label="Contact name"
                   data-testid="contact-name-input"
                 />
                 {nameError && <span className="field-error" role="alert">{nameError}</span>}
@@ -1761,25 +1761,25 @@
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: '140px' }}>
                 <input
                   type="text"
-                  placeholder="ID do contato (10 caracteres)"
+                  placeholder="Contact ID (10 characters)"
                   value={newPeerId}
                   maxLength={10}
                   onChange={(e) => setNewPeerId(e.target.value.toUpperCase())}
                   style={{ borderColor: idError ? 'red' : '#ddd' }}
                   className="id-field"
-                  aria-label="ID do contato"
+                  aria-label="Contact ID"
                   data-testid="contact-id-input"
                 />
                 {idError && <span className="field-error" role="alert">{idError}</span>}
               </div>
 
-              <button type="submit" data-testid="contact-add-button">Adicionar</button>
+              <button type="submit" data-testid="contact-add-button">Add</button>
             </div>
           </form>
 
           <div className="connected-peers contacts-list">
             {contacts.length === 0 ? (
-              <p className="empty-state">Nenhum contato adicionado ainda.</p>
+              <p className="empty-state">No contacts added yet.</p>
             ) : (
               contacts.map((contact) => (
                 <div
@@ -1788,7 +1788,7 @@
                   onClick={() => onSelectContact(contact.peerId)}
                   tabIndex={0}
                   role="button"
-                  aria-label={'Conversar com ' + contact.name}
+                  aria-label={'Chat with ' + contact.name}
                   onKeyDown={(e) => {
                     if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) {
                       e.preventDefault();
@@ -1803,8 +1803,8 @@
                   <button
                     className="icon-btn"
                     onClick={(e) => { e.stopPropagation(); if (onEditContact) onEditContact(contact.peerId, contact.name); }}
-                    title={'Editar contato ' + contact.name}
-                    aria-label={'Editar contato ' + contact.name}
+                    title={'Edit contact ' + contact.name}
+                    aria-label={'Edit contact ' + contact.name}
                     data-testid="contact-edit-button"
                   >
                     <i className="fas fa-pen"></i>
@@ -1812,8 +1812,8 @@
                   <button
                     className="icon-btn danger"
                     onClick={(e) => handleRemoveContact(contact.peerId, e)}
-                    title={'Remover contato ' + contact.name}
-                    aria-label={'Remover contato ' + contact.name}
+                    title={'Remove contact ' + contact.name}
+                    aria-label={'Remove contact ' + contact.name}
                     data-testid="contact-remove-button"
                   >
                     <i className="fas fa-trash"></i>
@@ -2009,7 +2009,7 @@
         });
         // Historico: conversas com mensagens salvas continuam acessiveis
         // apos recarregar, mesmo com o contato offline (antes so apareciam
-        // ao reconectar via Contatos).
+        // ao reconectar via Contacts).
         const historyLatest = {};
         (messages || []).forEach((msg) => {
           const peer = msg.sender === 'you' ? msg.recipient : msg.sender;
@@ -2042,7 +2042,7 @@
         }
         if (!newMessage.trim() || !selectedContact) return;
         if (newMessage.length > MAX_MESSAGE_LEN) {
-          notify('Mensagem muito longa (máx. ' + MAX_MESSAGE_LEN + ' caracteres).', 'error');
+          notify('Mensagem muito longa (máx. ' + MAX_MESSAGE_LEN + ' characters).', 'error');
           return;
         }
         const conn = connections.find((c) => c.peer === selectedContact && c.open);
@@ -2249,11 +2249,11 @@
         <div className="chat-manager">
           <div className="chat-main-container">
             <div className="conversations-list" data-testid="conversations-list">
-              <h4 style={{ padding: '10px', margin: '0', borderBottom: '1px solid #eee' }}>Conversas</h4>
+              <h4 style={{ padding: '10px', margin: '0', borderBottom: '1px solid #eee' }}>Chats</h4>
               {conversationPeers.length === 0 ? (
                 <div className="empty-state">
                   Nenhuma conversa ativa.<br />
-                  Abra os Contatos (canto superior direito) para adicionar e conectar.
+                  Abra os Contacts (canto superior direito) para adicionar e conectar.
                 </div>
               ) : (
                 conversationPeers.map((item) => {
@@ -2362,8 +2362,8 @@
                               setAddContactFor(item.peer);
                             }}
                             style={{ padding: '0', background: '#2196F3', width: '30px', height: '30px', minWidth: '30px', flex: '0 0 30px', borderRadius: '50%', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                            title="Adicionar contato"
-                            aria-label="Adicionar contato"
+                            title="Add contact"
+                            aria-label="Add contact"
                             data-testid="add-contact-button"
                           >
                             <i className="fas fa-user-plus"></i>
@@ -2414,7 +2414,7 @@
                       data-testid="message-bubble"
                     >
                       <div className="chat-user-bubble">
-                        {msg.sender === 'you' ? (userName || 'Você') : (msg.senderName || getContactName(msg.sender))}
+                        {msg.sender === 'you' ? (userName || 'You') : (msg.senderName || getContactName(msg.sender))}
                       </div>
                       {msg.type === 'text' ? (
                         <div>{renderTextWithLinks(msg.text)}</div>
@@ -2542,13 +2542,13 @@
           </div>
           {addContactFor && (
             <div className="incoming-call-overlay" onClick={() => setAddContactFor(null)}>
-              <div className="incoming-call-card" role="dialog" aria-modal="true" aria-label="Adicionar contato" data-testid="add-contact-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '360px', width: '90%' }}>
-                <h3 style={{ margin: '0 0 6px' }}>Adicionar contato</h3>
+              <div className="incoming-call-card" role="dialog" aria-modal="true" aria-label="Add contact" data-testid="add-contact-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '360px', width: '90%' }}>
+                <h3 style={{ margin: '0 0 6px' }}>Add contact</h3>
                 <p style={{ margin: '0 0 14px', opacity: 0.75, fontSize: '13px' }}>ID: {addContactFor}</p>
-                <input type="text" autoFocus value={addContactName} maxLength={MAX_NAME_LEN} onChange={(e) => setAddContactName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setAddContactFor(null); }} placeholder="Nome do contato" aria-label="Nome do contato" data-testid="add-contact-name" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', borderRadius: '10px', border: '1px solid #ccc', fontSize: '16px', marginBottom: '16px' }} />
+                <input type="text" autoFocus value={addContactName} maxLength={MAX_NAME_LEN} onChange={(e) => setAddContactName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setAddContactFor(null); }} placeholder="Contact name" aria-label="Contact name" data-testid="add-contact-name" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', borderRadius: '10px', border: '1px solid #ccc', fontSize: '16px', marginBottom: '16px' }} />
                 <div className="incoming-call-actions">
-                  <button type="button" className="incoming-call-reject" onClick={() => setAddContactFor(null)}>Cancelar</button>
-                  <button type="button" className="incoming-call-accept" data-testid="add-contact-save" onClick={() => { const cleanName = addContactName.trim(); if (!cleanName) { notify('Escreva um nome para salvar o contato.', 'error'); return; } onAddContact(cleanName, addContactFor); notify('Contato ' + cleanName + ' salvo na agenda.', 'success'); setAddContactFor(null); }}>Salvar contato</button>
+                  <button type="button" className="incoming-call-reject" onClick={() => setAddContactFor(null)}>Cancel</button>
+                  <button type="button" className="incoming-call-accept" data-testid="add-contact-save" onClick={() => { const cleanName = addContactName.trim(); if (!cleanName) { notify('Escreva um nome para salvar o contato.', 'error'); return; } onAddContact(cleanName, addContactFor); notify('Contato ' + cleanName + ' salvo na agenda.', 'success'); setAddContactFor(null); }}>Save contact</button>
                 </div>
               </div>
             </div>
@@ -4018,7 +4018,7 @@
           return false;
         }
         if (clean === peerIdRef.current) {
-          if (!auto) notify('Você não pode conectar a si mesmo.', 'error');
+          if (!auto) notify('You não pode conectar a si mesmo.', 'error');
           return false;
         }
         if (!peerRef.current || !isPeerInitialized) {
@@ -4152,7 +4152,7 @@
             document.body.removeChild(helper);
           } catch (err) { copied = false; }
         }
-        notify(copied ? 'ID copiado para a área de transferência!' : 'Não foi possível copiar. Seu ID: ' + text, copied ? 'success' : 'error');
+        notify(copied ? 'ID copiado para a área de transferência!' : 'Não foi possível copiar. Your ID: ' + text, copied ? 'success' : 'error');
       };
 
       const addContact = (name, id) => {
@@ -4161,12 +4161,12 @@
       };
 
       const editContact = (contactPeerId, currentName) => {
-        const novo = window.prompt('Editar nome do contato:', currentName || '');
+        const novo = window.prompt('Edit contact name:', currentName || '');
         if (novo === null) return;
         const nome = novo.trim();
         if (!nome) return;
         setContacts((prev) => prev.map((c) => (c.peerId === contactPeerId ? { ...c, name: nome.slice(0, MAX_NAME_LEN) } : c)));
-        notify('Contato atualizado.', 'success');
+        notify('Contact updated.', 'success');
       };
 
       const removeContact = (contactPeerId) => {
@@ -4190,7 +4190,7 @@
         endCall(contactPeerId, 'video');
         setSelectedContact((prev) => (prev === contactPeerId ? null : prev));
         setVisiblePeers((prev) => prev.filter((pid) => pid !== contactPeerId));
-        notify('Contato removido e conversa desconectada. O histórico salvo foi mantido.', 'info');
+        notify('Contact removed and chat disconnected. Saved history was kept.', 'info');
       };
 
       const handleFileChange = (e) => {
@@ -4364,7 +4364,7 @@
             }
             if (acquired.audioOnly && activeCallsRef.current.some((c) => c.peerId === peerIdToCall && c.type === 'voice')) {
               stopMediaStream(stream);
-              notify('Câmera indisponível: ' + mediaErrorReason(acquired.videoError, 'video') + '. Você já está em chamada de voz com este contato.', 'info');
+              notify('Câmera indisponível: ' + mediaErrorReason(acquired.videoError, 'video') + '. You já está em chamada de voz com este contato.', 'info');
               return;
             }
             if (acquired.audioOnly) {
@@ -4479,13 +4479,13 @@
             <span className="header-identity" style={{ display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap', color:'white', flex:1, minWidth:0 }}>
               {editingName ? (
                 <span className="user-name-form">
-                  <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') saveUserName(); }} placeholder="Digite seu nome" maxLength={MAX_NAME_LEN + 10} autoFocus aria-label="Seu nome" data-testid="name-input" />
-                  <button onClick={saveUserName} disabled={!userName.trim()} data-testid="save-name-button">Salvar</button>
+                  <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') saveUserName(); }} placeholder="Type your name" maxLength={MAX_NAME_LEN + 10} autoFocus aria-label="Your name" data-testid="name-input" />
+                  <button onClick={saveUserName} disabled={!userName.trim()} data-testid="save-name-button">Save</button>
                 </span>
               ) : (
                 <span className="username" data-testid="username-display" title="Double click to edit your name" onDoubleClick={() => setEditingName(true)} style={{ color:'white', cursor:'pointer', fontSize:'14px', whiteSpace:'nowrap' }}>{userName}</span>
               )}
-              <span className="peer-id-text" data-testid="peer-id-display" title="Double click to copy your ID" onDoubleClick={copyPeerId} style={{ color:'white', cursor:'pointer', fontSize:'14px', fontWeight:'normal', whiteSpace:'nowrap' }}>Seu ID: <b>{peerId || 'gerando...'}</b></span>
+              <span className="peer-id-text" data-testid="peer-id-display" title="Double click to copy your ID" onDoubleClick={copyPeerId} style={{ color:'white', cursor:'pointer', fontSize:'14px', fontWeight:'normal', whiteSpace:'nowrap' }}>Your ID: <b>{peerId || 'gerando...'}</b></span>
               </span>
             <div className="header-buttons">
               <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'14px' }}>Server</a>
@@ -4494,8 +4494,8 @@
               <button
                 onClick={() => setShowContacts(true)}
                 className="header-button"
-                title="Contatos"
-                aria-label="Contatos"
+                title="Contacts"
+                aria-label="Contacts"
                 data-testid="contacts-button"
               >
                 <i className="fas fa-address-book"></i>
@@ -4503,8 +4503,8 @@
               <button
                 onClick={() => setDarkMode((prev) => !prev)}
                 className="header-button"
-                title="Modo Noturno"
-                aria-label="Alternar modo noturno"
+                title="Night mode"
+                aria-label="Toggle night mode"
                 data-testid="dark-mode-button"
               >
                 {darkMode ? '☀️' : '🌙'}
@@ -4517,7 +4517,7 @@
               <span>{syncStatus}</span>
               {onReconnectGoogle && !/Reconectando/.test(syncStatus) && (
                 <button type="button" onClick={onReconnectGoogle} data-testid="google-reauth-button">
-                  Reautorizar Google
+                  Reauthorize Google
                 </button>
               )}
             </div>
@@ -4527,7 +4527,7 @@
             <div className="video-container" data-testid="video-container">
               {isLocalVideoVisible && (
                 <div>
-                  <div className="video-label">Você</div>
+                  <div className="video-label">You</div>
                   <video
                     className="local-video-player"
                     ref={localVideoRef}
