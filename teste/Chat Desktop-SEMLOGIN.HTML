@@ -1069,10 +1069,10 @@
   <div id="root"></div>
   <div id="cdn-fallback" hidden style="max-width:560px;margin:40px auto;padding:24px;font-family:Arial,sans-serif;text-align:center;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12)">
     <h1>Chat K10</h1>
-    <p>Não foi possível carregar o aplicativo. As bibliotecas são baixadas de um CDN (cdnjs) e a conexão pode ter falhado ou sido bloqueada pela rede.</p>
-    <p>Verifique sua conexão com a internet e <button type="button" onclick="window.location.reload()">recarregue a página</button>.</p>
+    <p>Could not load the app. Libraries are downloaded from a CDN (cdnjs) and the connection may have failed or been blocked by the network.</p>
+    <p>Check your internet connection and <button type="button" onclick="window.location.reload()">reload the page</button>.</p>
   </div>
-  <noscript><p style="text-align:center;font-family:Arial,sans-serif">O Chat K10 precisa de JavaScript ativado para funcionar.</p></noscript>
+  <noscript><p style="text-align:center;font-family:Arial,sans-serif">Chat K10 needs JavaScript enabled to work.</p></noscript>
   <script>
     // Fallback sem CDN: se o React não montar em alguns segundos, avisa em
     // vez de deixar uma tela branca silenciosa. Some assim que o app monta.
@@ -1127,7 +1127,7 @@
             <div className="error-message">
               <h1>Application error</h1>
               <p>{this.state.error && this.state.error.message ? this.state.error.message : String(this.state.error)}</p>
-              <p>Verifique o console do navegador para mais detalhes.</p>
+              <p>Check the browser console for more details.</p>
               <button onClick={() => window.location.reload()}>Try again</button>
             </div>
           );
@@ -1373,7 +1373,7 @@
 
     // ---- Câmera/microfone: diagnóstico e liberação ----
     // getUserMedia rejeita por causas bem diferentes; tratar tudo como
-    // "permissão negada" manda o usuário para a correção errada. Estes
+    // "permission denied" manda o usuário para a correção errada. Estes
     // helpers traduzem o erro, garantem a parada das tracks e, numa chamada
     // de vídeo cuja câmera falha, tentam continuar só com voz.
     const stopMediaStream = (stream) => {
@@ -1400,7 +1400,7 @@
         return 'Não foi possível acessar ' + label + ': este endereço não é seguro para câmera/microfone. Abra o chat pelo endereço HTTPS oficial e tente novamente.';
       }
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-        return 'Permissão negada para ' + label + '. Clique no ícone de ajustes/cadeado ao lado do endereço, permita câmera e microfone para este site, recarregue a página e tente novamente.';
+        return 'Permissão negada para ' + label + '. Clique no ícone de ajustes/cadeado ao lado do endereço, permita câmera e microfone para este site, reload the page e tente novamente.';
       }
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
         return 'Nenhum dispositivo encontrado para ' + label + '. Conecte/ative a câmera ou o microfone, confira o dispositivo selecionado no navegador/sistema e tente novamente.';
@@ -1595,7 +1595,7 @@
               return;
             }
             if (blob.size > MAX_FILE_SIZE) {
-              notify('Áudio grande demais para enviar (máx. 10 MB).', 'error');
+              notify('Audio too large to send (max. 10 MB).', 'error');
               return;
             }
             onRecordingComplete(blob, targetContactRef.current);
@@ -1652,8 +1652,8 @@
           className={'voice-button' + (isRecording ? ' recording' : '')}
           onClick={toggleRecording}
           disabled={disabled && !isRecording}
-          title={isRecording ? 'Parar e enviar gravação' : 'Gravar áudio'}
-          aria-label="Gravar áudio"
+          title={isRecording ? 'Stop and send recording' : 'Record audio'}
+          aria-label="Record audio"
           data-testid="voice-button"
         >
           <i className={isRecording ? 'fas fa-stop' : 'fas fa-microphone button-icon'}></i>
@@ -2027,7 +2027,7 @@
 
       const sendDirectMessage = () => {
         if (!userName || !userName.trim()) {
-          notify('Por favor, defina seu nome antes de enviar mensagens.', 'error');
+          notify('Please set your name before sending messages.', 'error');
           return;
         }
         if (!newMessage.trim() || !selectedContact) return;
@@ -2037,7 +2037,7 @@
         }
         const conn = connections.find((c) => c.peer === selectedContact && c.open);
         if (!conn) {
-          notify('Contato ' + getContactName(selectedContact) + ' não está conectado no momento.', 'error');
+          notify('Contato ' + getContactName(selectedContact) + ' is not connected right now.', 'error');
           return;
         }
         try {
@@ -2070,7 +2070,7 @@
           setNewMessage('');
         } catch (err) {
           console.error('UpdatedChatManager: erro ao enviar mensagem direta', err);
-          notify('Erro ao enviar mensagem: ' + (err && err.message ? err.message : String(err)), 'error');
+          notify('Error sending message: ' + (err && err.message ? err.message : String(err)), 'error');
         }
       };
 
@@ -2214,19 +2214,19 @@
             ))}
           </div>
           <div className="emoji-panel-footer">
-            <span className="barra-rolagem-label">Role para ver mais</span>
+            <span className="barra-rolagem-label">Scroll to see more</span>
           </div>
         </div>
       );
 
       const renderProgress = (msg) => {
         if (msg.failed) {
-          return <div className="transfer-error">Falha na transferência</div>;
+          return <div className="transfer-error">Transfer failed</div>;
         }
         if (msg.receiving || msg.sending) {
           return (
             <div className="progress-container">
-              <div className="progress-bar" role="progressbar" aria-label="Progresso da transferência" aria-valuemin={0} aria-valuemax={100} aria-valuenow={msg.progress || 0}>
+              <div className="progress-bar" role="progressbar" aria-label="Transfer progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={msg.progress || 0}>
                 <div className="progress" style={{ width: (msg.progress || 0) + '%' }}></div>
               </div>
             </div>
@@ -2242,8 +2242,8 @@
               <h4 style={{ padding: '10px', margin: '0', borderBottom: '1px solid #eee' }}>Chats</h4>
               {conversationPeers.length === 0 ? (
                 <div className="empty-state">
-                  Nenhuma conversa ativa.<br />
-                  Abra os Contacts (canto superior direito) para adicionar e conectar.
+                  No active chats.<br />
+                  Open Contacts (top right corner) to add and connect.
                 </div>
               ) : (
                 conversationPeers.map((item) => {
@@ -2260,7 +2260,7 @@
                       onClick={() => setSelectedContact(item.peer)}
                       tabIndex={0}
                       role="button"
-                      aria-label={'Abrir conversa com ' + getContactName(item.peer) + (isSelected ? ' (selecionada)' : '')}
+                      aria-label={'Open chat with ' + getContactName(item.peer) + (isSelected ? ' (selecionada)' : '')}
                       aria-current={isSelected ? 'true' : undefined}
                       onKeyDown={(e) => {
                         if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) {
@@ -2368,7 +2368,7 @@
             <div className="chat-messages-container">
               <div className="chat-header">
                 <div className="chat-header-title">
-                  {selectedContact ? getContactName(selectedContact) : 'Nenhuma conversa selecionada'}
+                  {selectedContact ? getContactName(selectedContact) : 'No chat selected'}
                 </div>
                 <div className="chat-header-status">
                   {selectedContact && (
@@ -2393,8 +2393,8 @@
                 {filteredMessages.length === 0 ? (
                   <div className="empty-state">
                     {selectedContact
-                      ? 'Nenhuma mensagem ainda. Diga oi! 👋'
-                      : 'Selecione uma conversa para começar.'}
+                      ? 'No messages yet. Say hi! 👋'
+                      : 'Select a chat to start.'}
                   </div>
                 ) : (
                   filteredMessages.map((msg) => (
@@ -2422,11 +2422,11 @@
                           ) : (
                             <span>
                               {msg.fileName || 'arquivo'}
-                              {msg.expired ? <span className="file-note"> — arquivo disponível apenas na sessão em que foi enviado</span> : null}
+                              {msg.expired ? <span className="file-note"> — file available only in the session it was sent</span> : null}
                             </span>
                           )}
                           {msg.fileName && DANGEROUS_FILE_RE.test(msg.fileName) ? (
-                            <span className="file-note"> ⚠️ extensão potencialmente perigosa — só abra se confiar no remetente</span>
+                            <span className="file-note"> ⚠️ potentially dangerous extension — only open if you trust the sender</span>
                           ) : null}
                           {renderProgress(msg)}
                         </div>
@@ -2437,7 +2437,7 @@
                           ) : (
                             <span>
                               🔊 Áudio
-                              {msg.expired ? <span className="file-note"> — indisponível após recarregar</span> : null}
+                              {msg.expired ? <span className="file-note"> — unavailable after reloading</span> : null}
                             </span>
                           )}
                           {renderProgress(msg)}
@@ -2502,7 +2502,7 @@
                     placeholder={
                       selectedContact
                         ? 'Mensagem para ' + getContactName(selectedContact) + '...'
-                        : 'Selecione um contato...'
+                        : 'Select a contact...'
                     }
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && selectedContact && targetConnected) {
@@ -2521,8 +2521,8 @@
                   className="send-button"
                   onClick={sendDirectMessage}
                   disabled={!newMessage.trim() || !selectedContact || !targetConnected}
-                  title="Enviar mensagem"
-                  aria-label="Enviar mensagem"
+                  title="Send message"
+                  aria-label="Send message"
                   data-testid="send-button"
                 >
                   <i className="fas fa-paper-plane"></i>
@@ -2538,7 +2538,7 @@
                 <input type="text" autoFocus value={addContactName} maxLength={MAX_NAME_LEN} onChange={(e) => setAddContactName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setAddContactFor(null); }} placeholder="Contact name" aria-label="Contact name" data-testid="add-contact-name" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', borderRadius: '10px', border: '1px solid #ccc', fontSize: '16px', marginBottom: '16px' }} />
                 <div className="incoming-call-actions">
                   <button type="button" className="incoming-call-reject" onClick={() => setAddContactFor(null)}>Cancel</button>
-                  <button type="button" className="incoming-call-accept" data-testid="add-contact-save" onClick={() => { const cleanName = addContactName.trim(); if (!cleanName) { notify('Escreva um nome para salvar o contato.', 'error'); return; } onAddContact(cleanName, addContactFor); notify('Contato ' + cleanName + ' salvo na agenda.', 'success'); setAddContactFor(null); }}>Save contact</button>
+                  <button type="button" className="incoming-call-accept" data-testid="add-contact-save" onClick={() => { const cleanName = addContactName.trim(); if (!cleanName) { notify('Type a name to save the contact.', 'error'); return; } onAddContact(cleanName, addContactFor); notify('Contato ' + cleanName + ' salvo na agenda.', 'success'); setAddContactFor(null); }}>Save contact</button>
                 </div>
               </div>
             </div>
@@ -2653,7 +2653,7 @@
               appStorage.setItem(MESSAGES_STORAGE_KEY + '_backup_corrompido', raw.slice(0, 200000));
             }
           } catch (e) { /* backup best-effort */ }
-          storageWarning = 'O histórico salvo estava corrompido e foi isolado (backup guardado). As conversas começam vazias nesta sessão.';
+          storageWarning = 'Saved history was corrupted and was isolated (backup kept). Chats start empty in this session.';
           appStorage.removeItem(MESSAGES_STORAGE_KEY);
           return [];
         }
@@ -2675,7 +2675,7 @@
             return true;
           });
         } catch (err) {
-          storageWarning = storageWarning || 'A lista de contatos salva estava corrompida e foi isolada.';
+          storageWarning = storageWarning || 'The saved contacts list was corrupted and was isolated.';
           return [];
         }
       });
@@ -2748,7 +2748,7 @@
           const wasSilent = silentPendingRef.current.has(pid);
           silentPendingRef.current.delete(pid);
           if (!wasSilent && !connectionsRef.current.some((c) => c.peer === pid && c.open)) {
-            notify('Não foi possível conectar com ' + getContactName(pid) + '. Verifique se o contato está online e tente reconectar.', 'error');
+            notify('Não foi possível conectar com ' + getContactName(pid) + '. Check if the contact is online and try reconnecting.', 'error');
           }
         }, 20000);
       };
@@ -2969,7 +2969,7 @@
         if (data.type === 'server-info') {
           if (!serverPeersRef.current.has(fromPeer)) {
             serverPeersRef.current.add(fromPeer);
-            notify('Conectado ao servidor K10 (' + fromPeer + '): mensagens desta conversa são redistribuídas para o grupo.', 'info');
+            notify('Conectado ao servidor K10 (' + fromPeer + '): messages in this chat are redistributed to the group.', 'info');
           }
           return;
         }
@@ -2978,8 +2978,8 @@
           endCall(fromPeer, 'voice');
           endCall(fromPeer, 'video');
           notify(serverPeersRef.current.has(fromPeer)
-            ? 'O servidor de grupos não aceita chamadas. Ligue direto para o contato.'
-            : getContactName(fromPeer) + ' recusou a chamada.', 'error');
+            ? 'The group server does not accept calls. Call the contact directly.'
+            : getContactName(fromPeer) + ' declined the call.', 'error');
           return;
         }
         // Rate-limit por peer (texto e inicio de transferencia): flood nao
@@ -3052,7 +3052,7 @@
           let allocatedChunks = null;
           try { allocatedChunks = size > 0 ? new Uint8Array(size) : null; }
           catch (err) {
-            notify('Memória insuficiente para receber esta transferência.', 'error');
+            notify('Not enough memory to receive this transfer.', 'error');
             const rejectConn = connectionsRef.current.find((c) => c.peer === fromPeer && c.open);
             if (rejectConn) { try { rejectConn.send({ type: 'transfer-rejected', id: transferId }); } catch (e) { /* canal morto */ } }
             return;
@@ -3258,7 +3258,7 @@
             setMessages((prev) => prev.map((m) => (m.id === messageId ? { ...m, sending: false, progress: 100 } : m)));
           } catch (err) {
             console.error('App: erro ao enviar parte para', conn.peer, err);
-            failTransfer('Erro ao enviar parte: ' + (err && err.message ? err.message : String(err)));
+            failTransfer('Error sending part: ' + (err && err.message ? err.message : String(err)));
           }
         });
       };
@@ -3358,7 +3358,7 @@
           // encerrada em silêncio; outro peer recebe "ocupado" (fechamento).
           try { call.close(); } catch (err) { /* noop */ }
           if (pending.peerId !== callerId) {
-            notify('Chamada recebida de ' + getContactName(callerId) + ' enquanto outra chamada aguardava resposta; ela foi encerrada.', 'info');
+            notify('Chamada recebida de ' + getContactName(callerId) + ' while another call was waiting; it was ended.', 'info');
           }
           return;
         }
@@ -3380,13 +3380,13 @@
         // (status 'accepted') e quem cuida é o attachCallHandlers.
         call.on('close', () => {
           if (entry.status === 'ringing' || entry.status === 'accepting') {
-            finishIncomingCall(entry, getContactName(callerId) + ' encerrou a chamada antes do aceite.', 'info', false);
+            finishIncomingCall(entry, getContactName(callerId) + ' ended the call before it was accepted.', 'info', false);
           }
         });
         call.on('error', (err) => {
           console.error('App: erro em chamada recebida de', callerId, err);
           if (entry.status === 'ringing' || entry.status === 'accepting') {
-            finishIncomingCall(entry, 'A chamada recebida de ' + getContactName(callerId) + ' falhou e foi encerrada.', 'error', true);
+            finishIncomingCall(entry, 'Incoming call from ' + getContactName(callerId) + ' falhou e foi encerrada.', 'error', true);
           }
         });
         incomingCallTimeoutRef.current = setTimeout(() => {
@@ -3420,7 +3420,7 @@
           const acquired = await acquireCallMedia(entry.type);
           stream = acquired.stream;
           if (acquired.audioOnly) {
-            notify('Câmera indisponível: ' + mediaErrorReason(acquired.videoError, 'video') + '. A chamada continuará só com voz.', 'info');
+            notify('Câmera indisponível: ' + mediaErrorReason(acquired.videoError, 'video') + '. The call will continue with voice only.', 'info');
           }
           if (entry.status === 'ended' || incomingCallRef.current !== entry) {
             // Quem chamava desistiu enquanto a permissão era pedida.
@@ -3452,7 +3452,7 @@
           clearIncomingCall(entry);
           try { entry.call.close(); } catch (e) { /* noop */ }
           if (!wasEnded) {
-            notify(mediaErrorMessage(err, entry.type) + ' A chamada foi encerrada.', 'error', 15000);
+            notify(mediaErrorMessage(err, entry.type) + ' The call ended.', 'error', 15000);
           }
         }
       };
@@ -3616,11 +3616,11 @@
                 if (!wasSilent) {
                   endCall(deadPeer, 'voice');
                   endCall(deadPeer, 'video');
-                  notify('Contato ' + getContactName(deadPeer) + ' ficou offline.', 'info');
+                  notify('Contato ' + getContactName(deadPeer) + ' went offline.', 'info');
                 }
               }, 10000));
             } else {
-              notify('Usuário offline.', 'error');
+              notify('User offline.', 'error');
             }
           } else {
             if (err && ['network', 'server-error', 'socket-error', 'socket-closed', 'invalid-id', 'browser-incompatible'].indexOf(err.type) !== -1) {
@@ -3739,7 +3739,7 @@
           return true;
         } catch (err) {
           console.error('App: erro ao estabelecer conexão', err);
-          if (!auto) notify('Erro ao conectar com ' + getContactName(clean) + ': ' + (err && err.message ? err.message : 'contato offline ou ID inválido'), 'error');
+          if (!auto) notify('Erro ao conectar com ' + getContactName(clean) + ': ' + (err && err.message ? err.message : 'contact offline or invalid ID'), 'error');
           return false;
         }
       };
@@ -3888,17 +3888,17 @@
         if (fileInputRef.current) fileInputRef.current.value = '';
         if (!file) return;
         if (!userNameRef.current || !userNameRef.current.trim()) {
-          notify('Defina seu nome antes de enviar arquivos.', 'error');
+          notify('Set your name before sending files.', 'error');
           setEditingName(true);
           return;
         }
         if (!selectedContact) {
-          notify('Selecione um contato.', 'error');
+          notify('Select a contact.', 'error');
           return;
         }
         const conn = connectionsRef.current.find((c) => c.peer === selectedContact && c.open);
         if (!conn) {
-          notify('Contato ' + getContactName(selectedContact) + ' está offline.', 'error');
+          notify('Contato ' + getContactName(selectedContact) + ' is offline.', 'error');
           return;
         }
         if (file.size > MAX_FILE_SIZE) {
@@ -3913,17 +3913,17 @@
 
       const handleAudioRecording = (audioBlob, targetContact) => {
         if (!userNameRef.current || !userNameRef.current.trim()) {
-          notify('Defina seu nome antes de enviar áudios.', 'error');
+          notify('Set your name before sending audio.', 'error');
           setEditingName(true);
           return;
         }
         if (!targetContact) {
-          notify('Selecione um contato para enviar o áudio.', 'error');
+          notify('Select a contact to send the audio.', 'error');
           return;
         }
         const conn = connectionsRef.current.find((c) => c.peer === targetContact && c.open);
         if (!conn) {
-          notify('Contato ' + getContactName(targetContact) + ' está offline.', 'error');
+          notify('Contato ' + getContactName(targetContact) + ' is offline.', 'error');
           return;
         }
         sendChunkedData(conn, 'audioId', audioBlob, 'audio', {});
@@ -3938,7 +3938,7 @@
           );
           if (stillCalling) {
             endCall(peerIdToCall, callType);
-            notify(getContactName(peerIdToCall) + ' não atendeu a chamada.', 'info');
+            notify(getContactName(peerIdToCall) + ' did not answer the call.', 'info');
           }
         }, OUTGOING_CALL_TIMEOUT_MS);
         ringingTimersRef.current.set(peerIdToCall + '_' + callType, timer);
@@ -3947,7 +3947,7 @@
       const startVoiceCall = async (peerIdToCall) => {
         markConversationVisible(peerIdToCall);
         if (serverPeersRef.current.has(peerIdToCall)) {
-          notify('O servidor de grupos não aceita chamadas. Ligue direto para o contato.', 'error');
+          notify('The group server does not accept calls. Call the contact directly.', 'error');
           return;
         }
         if (!peerRef.current || !isPeerInitialized) {
@@ -3955,13 +3955,13 @@
           return;
         }
         if (!peerIdToCall) {
-          notify('Selecione um contato.', 'error');
+          notify('Select a contact.', 'error');
           return;
         }
         if (activeCallsRef.current.some((c) => c.peerId === peerIdToCall && c.type === 'voice')) return;
         const conn = connectionsRef.current.find((c) => c.peer === peerIdToCall && c.open);
         if (!conn) {
-          notify('Contato ' + getContactName(peerIdToCall) + ' está offline.', 'error');
+          notify('Contato ' + getContactName(peerIdToCall) + ' is offline.', 'error');
           return;
         }
         const guardKey = peerIdToCall + '_voice';
@@ -4000,7 +4000,7 @@
       const toggleVideoCall = async (peerIdToCall) => {
         markConversationVisible(peerIdToCall);
         if (serverPeersRef.current.has(peerIdToCall)) {
-          notify('O servidor de grupos não aceita chamadas. Ligue direto para o contato.', 'error');
+          notify('The group server does not accept calls. Call the contact directly.', 'error');
           return;
         }
         if (!peerRef.current || !isPeerInitialized) {
@@ -4008,7 +4008,7 @@
           return;
         }
         if (!peerIdToCall) {
-          notify('Selecione um contato.', 'error');
+          notify('Select a contact.', 'error');
           return;
         }
         const myVideoCalls = activeCallsRef.current.filter(
@@ -4036,7 +4036,7 @@
 
         const conn = connectionsRef.current.find((c) => c.peer === peerIdToCall && c.open);
         if (!conn) {
-          notify('Contato ' + getContactName(peerIdToCall) + ' está offline.', 'error');
+          notify('Contato ' + getContactName(peerIdToCall) + ' is offline.', 'error');
           return;
         }
         const guardKey = peerIdToCall + '_video';
@@ -4054,7 +4054,7 @@
             }
             if (acquired.audioOnly && activeCallsRef.current.some((c) => c.peerId === peerIdToCall && c.type === 'voice')) {
               stopMediaStream(stream);
-              notify('Câmera indisponível: ' + mediaErrorReason(acquired.videoError, 'video') + '. You já está em chamada de voz com este contato.', 'info');
+              notify('Câmera indisponível: ' + mediaErrorReason(acquired.videoError, 'video') + '. You are already in a voice call with this contact.', 'info');
               return;
             }
             if (acquired.audioOnly) {
