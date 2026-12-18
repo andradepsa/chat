@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -436,7 +436,7 @@
           setConnectionStatus('erro');
           setLastError(err && err.type === 'unavailable-id'
             ? 'This ID is already in use in another session. Close the other session or change the ID.'
-            : 'Connection error: ' + ((err && err.type) || 'desconhecido'));
+            : 'Connection error: ' + ((err && err.type) || 'unknown'));
         });
 
         peer.on('disconnected', () => {
@@ -590,9 +590,9 @@
                   connectionStatus === 'conectando' ? 'connecting' : 'offline'
                 }`}
               ></span>
-              Status: {connectionStatus}
+              Status: {connectionStatus === 'conectado' ? 'connected' : connectionStatus === 'conectando' ? 'connecting' : 'disconnected'}
               <button onClick={toggleConnection}>
-                {connectionStatus === 'conectado' || connectionStatus === 'conectando' ? 'Desconectar' : 'Connect'}
+                {connectionStatus === 'conectado' || connectionStatus === 'conectando' ? 'Disconnect' : 'Connect'}
               </button>
             </div>
           </div>
