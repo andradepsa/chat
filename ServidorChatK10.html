@@ -175,6 +175,31 @@
       border-radius: 5px;
       border: 1px solid #c8e6c9;
     }
+    .approval-container {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #fff8e1;
+      border-radius: 5px;
+      border: 1px solid #ffe082;
+    }
+    .approval-item {
+      margin: 5px 0;
+      padding: 8px;
+      background: #ffffff;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .approval-item .approval-id {
+      font-weight: bold;
+      margin-right: auto;
+      overflow-wrap: anywhere;
+    }
+    .reject-button {
+      background: #b3261e;
+    }
     .server-mode-container {
       margin-top: 15px;
       padding: 10px;
@@ -244,7 +269,7 @@
             document.body.removeChild(helper);
           } catch (e) { copied = false; }
         }
-        alert(copied ? "ID copiado para a área de transferência!" : "Não foi possível copiar. Seu ID: " + peerId);
+        alert(copied ? "ID copied to the clipboard!" : "Could not copy. Your ID: " + peerId);
       };
 
       const startEditing = () => {
@@ -255,7 +280,7 @@
       const saveId = () => {
         const clean = editableId.trim().toUpperCase();
         if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{10}$/.test(clean)) {
-          alert("ID inválido: use 10 caracteres (letras e números, sem I, L, O, 0 e 1), igual aos chats.");
+          alert("Invalid ID: use 10 characters (letters and numbers, without I, L, O, 0 and 1), same as the chats.");
           return;
         }
         if (clean !== peerId) {
@@ -277,7 +302,7 @@
                   className="id-input"
                   value={editableId}
                   onChange={(e) => setEditableId(e.target.value)}
-                  placeholder="Insira o ID" aria-label="ID do servidor"
+                  placeholder="Enter the ID" aria-label="Server ID"
                 />
                 <button onClick={saveId}>Save</button>
                 <button onClick={() => setIsEditing(false)}>Cancel</button>
@@ -307,6 +332,7 @@
     const DistributorApp = () => {
       const [peerId, setPeerId] = usePersistentId();
       const [connections, setConnections] = useState([]);
+      const [pendingConnections, setPendingConnections] = useState([]);
       const [messages, setMessages] = useState([]);
       const [connectionStatus, setConnectionStatus] = useState('desconectado');
       const [stats, setStats] = useState({
@@ -325,6 +351,13 @@
       const peerInstance = useRef(null);
       const messagesEndRef = useRef(null);
       const activeConnectionsRef = useRef(new Map());
+      // Autorizacao sem excecao: toda conexao nova espera aprovacao do
+      // administrador. Pendente nao recebe redistribuicao nem tem as
+      // mensagens redistribuidas. Limite de espera para nao derrubar o
+      // servidor com pedidos demais.
+      const MAX_PENDING_CONNECTIONS = 20;
+      const pendingConnectionsRef = useRef(new Map());
+      const connectingConnectionsRef = useRef(new Set());
 
       useEffect(() => {
         if (messagesEndRef.current) {
@@ -357,6 +390,15 @@
             
             activeConnectionsRef.current.clear();
             setConnections([]);
+            pendingConnectionsRef.current.forEach((conn) => {
+              try { conn.close(); } catch (e) { /* noop */ }
+            });
+            pendingConnectionsRef.current.clear();
+            setPendingConnections([]);
+            connectingConnectionsRef.current.forEach((conn) => {
+              try { conn.close(); } catch (e) { /* noop */ }
+            });
+            connectingConnectionsRef.current.clear();
             
             peerInstance.current.destroy();
             peerInstance.current = null;
@@ -536,31 +578,81 @@
         }
       };
 
+      const approveConnection = (peerIdToApprove) => {
+        const conn = pendingConnectionsRef.current.get(peerIdToApprove);
+        if (!conn) return;
+        pendingConnectionsRef.current.delete(peerIdToApprove);
+        setPendingConnections(Array.from(pendingConnectionsRef.current.keys()));
+        const previous = activeConnectionsRef.current.get(conn.peer);
+        if (previous && previous !== conn) {
+          try { previous.close(); } catch (e) { /* noop */ }
+        }
+        activeConnectionsRef.current.set(conn.peer, conn);
+        setConnections(Array.from(activeConnectionsRef.current.keys()));
+        setStats(prev => ({ ...prev, activeConnections: activeConnectionsRef.current.size }));
+        if (pureServerModeRef.current) {
+          try {
+            conn.send({
+              type: 'server-info',
+              isServer: true,
+              message: 'Connected to K10 server in pure server mode'
+            });
+          } catch (err) { /* canal morto */ }
+        }
+      };
+
+      const rejectConnection = (peerIdToReject) => {
+        const conn = pendingConnectionsRef.current.get(peerIdToReject);
+        if (!conn) return;
+        pendingConnectionsRef.current.delete(peerIdToReject);
+        setPendingConnections(Array.from(pendingConnectionsRef.current.keys()));
+        try { conn.close(); } catch (e) { /* noop */ }
+      };
+
       const setupConnection = (conn) => {
+        // Fila de espera cheia: recusa na hora, para um monte de pedidos
+        // nao derrubar o servidor.
+        if (pendingConnectionsRef.current.size + connectingConnectionsRef.current.size >= MAX_PENDING_CONNECTIONS) {
+          try { conn.close(); } catch (e) { /* noop */ }
+          return;
+        }
+        connectingConnectionsRef.current.add(conn);
+
         conn.on('open', () => {
-          const previous = activeConnectionsRef.current.get(conn.peer);
-          if (previous && previous !== conn) {
-            try { previous.close(); } catch (e) { /* noop */ }
+          connectingConnectionsRef.current.delete(conn);
+          if (pendingConnectionsRef.current.size >= MAX_PENDING_CONNECTIONS &&
+              pendingConnectionsRef.current.get(conn.peer) !== conn) {
+            try { conn.close(); } catch (e) { /* noop */ }
+            return;
           }
-          activeConnectionsRef.current.set(conn.peer, conn);
-          setConnections(Array.from(activeConnectionsRef.current.keys()));
-          setStats(prev => ({ ...prev, activeConnections: activeConnectionsRef.current.size }));
-          if (pureServerModeRef.current) {
-            try {
-              conn.send({
-                type: 'server-info',
-                isServer: true,
-                message: 'Connected to K10 server in pure server mode'
-              });
-            } catch (err) { /* canal morto */ }
+          // Sem excecao: mesmo quem ja foi aprovado antes espera de novo.
+          const previousPending = pendingConnectionsRef.current.get(conn.peer);
+          if (previousPending && previousPending !== conn) {
+            try { previousPending.close(); } catch (e) { /* noop */ }
           }
+          pendingConnectionsRef.current.set(conn.peer, conn);
+          setPendingConnections(Array.from(pendingConnectionsRef.current.keys()));
         });
 
         conn.on('data', (data) => {
+          // Pendente nao participa: nada dele e redistribuido. So o ping
+          // recebe pong, para a espera nao parecer conexao morta.
+          if (activeConnectionsRef.current.get(conn.peer) !== conn) {
+            if (data && data.type === 'ping') {
+              try { conn.send({ type: 'pong' }); } catch (e) { /* canal morto */ }
+            }
+            return;
+          }
           handleIncomingData(data, conn);
         });
 
         conn.on('close', () => {
+          connectingConnectionsRef.current.delete(conn);
+          // Desconectou esperando: sai da lista de espera.
+          if (pendingConnectionsRef.current.get(conn.peer) === conn) {
+            pendingConnectionsRef.current.delete(conn.peer);
+            setPendingConnections(Array.from(pendingConnectionsRef.current.keys()));
+          }
           // So remove se for ESTA conexao: o close da antiga nao pode apagar
           // uma reconexao nova do mesmo peer.
           if (activeConnectionsRef.current.get(conn.peer) === conn) {
@@ -580,7 +672,7 @@
           <h1>K10 Server</h1>
           <p>The ID has 10 characters, in the same alphabet as the chats:</p>
           <p>Uppercase letters (without I, L and O) and numbers from 2 to 9.</p>
-          <p><strong>Warning:</strong> this is a group room: anyone who knows the ID can enter, read what is redistributed and send messages. Do not share the ID publicly or send sensitive data.</p>
+          <p><strong>Warning:</strong> this is a group room: anyone who knows the ID can ask to enter, but every connection needs the approval of the person running this server, with no exceptions. Do not share the ID publicly or send sensitive data.</p>
           {lastError && <p role="alert" style={{ color: '#b3261e' }}>{lastError}</p>}
           <div className="peer-id-container">
             <div>
@@ -625,6 +717,25 @@
             </label>
           </div>
           
+          <div className="approval-container">
+            <h3>Waiting for approval ({pendingConnections.length})</h3>
+            <p>Every connection needs your approval, with no exceptions. Nothing is shared with a person until you approve.</p>
+            {pendingConnections.length === 0 ? (
+              <p>No one is waiting for approval.</p>
+            ) : (
+              <div>
+                {pendingConnections.map((pendingPeerId) => (
+                  <div key={pendingPeerId} className="approval-item">
+                    <span className="status-indicator status-connecting"></span>
+                    <span className="approval-id">{pendingPeerId}</span>
+                    <button onClick={() => approveConnection(pendingPeerId)}>Approve</button>
+                    <button className="reject-button" onClick={() => rejectConnection(pendingPeerId)}>Reject</button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="distribution-stats">
             <h3>Distribution Statistics</h3>
             <p>Messages received: {stats.messagesReceived}</p>
@@ -659,7 +770,7 @@
                     <div key={index} className={`message other`}>
                       <div>{msg.text}</div>
                       <div className="message-source">
-                        Origem: {msg.source} | {new Date(msg.timestamp).toLocaleTimeString()}
+                        Source: {msg.source} | {new Date(msg.timestamp).toLocaleTimeString()}
                       </div>
                     </div>
                   ))}

@@ -1073,6 +1073,28 @@
     .contacts-list .peer-item:nth-child(even) { background:#f4f8fc; }
     .contacts-list .peer-item:hover { background:#eaf2fb; }
 
+    /* Telinha so celular (teste): uma tela por vez, lista ou conversa */
+    .mobile-back-button { display: none; }
+    @media (max-width: 768px) {
+      .app-title { display: none; }
+      .header-identity { flex: 1 1 100% !important; flex-wrap: nowrap !important; }
+      .header-identity .username { min-width: 0; white-space: normal !important; overflow-wrap: anywhere; }
+      .header-identity .peer-id-text { flex: none; }
+      .header-identity .peer-id-text b { margin-left: 4px; }
+      .app-header { padding: 12px; gap: 10px; border-radius: 16px; }
+      .header-identity { gap: 8px !important; }
+      .header-identity .username, .header-identity .peer-id-text { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; box-sizing: border-box; border-radius: 999px; font-size: 14px; line-height: 1.2; }
+      .header-buttons { margin-left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+      .header-buttons .header-button, .header-buttons .header-status { height: 44px; min-height: 44px; min-width: 44px; padding: 0 14px; box-sizing: border-box; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; white-space: nowrap; }
+      .chat-header { flex-wrap: wrap; gap: 6px; }
+      .chat-main-container.mobile-list .chat-messages-container { display: none; }
+      .chat-main-container.mobile-list .conversations-list { flex: 1; min-height: 0; max-height: none; height: 100%; }
+      .chat-main-container.mobile-chat .conversations-list { display: none; }
+      .chat-main-container.mobile-chat .chat-messages-container { flex: 1; min-height: 0; height: 100%; }
+      .mobile-back-button { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 44px; padding: 8px 12px; margin-right: 8px; border: 1px solid #d7e0ec; border-radius: 999px; background: #fff; color: #0b63d6; font-weight: 600; cursor: pointer; }
+      .dark-mode .mobile-back-button { background: #1c2a3f; border-color: #33465f; color: #8fc1ff; }
+    }
+
     /* Otimizacao segura celular (teste): Save inteiro e Chats largura toda */
     @media (max-width: 768px) {
       html, body { overflow-x: hidden; }
@@ -1084,7 +1106,29 @@
       .chat-main-container { align-items: stretch; }
       .conversations-list { width: 100%; flex: 0 1 auto; align-self: stretch; box-sizing: border-box; }
     }
-  </style>
+  
+    /* Aviso de mensagem nova e nao lidas (teste): celular e computador,
+       encaixados no visual atual, sem mudar o padrao do desktop */
+    .conversation-name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .conversation-name-row .conversation-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .unread-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #128c4a; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
+    .mobile-new-message { position: fixed; top: 14px; right: 14px; z-index: 1200; display: flex; align-items: center; gap: 10px; width: min(360px, calc(100vw - 24px)); margin: 0; padding: 12px 14px; box-sizing: border-box; text-align: left; background: rgba(16, 35, 63, .97); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 16px; box-shadow: 0 10px 28px rgba(10, 25, 47, .35); cursor: pointer; font: inherit; animation: mobile-notice-in .22s ease-out; }
+    .mobile-new-message-text { flex: 1 1 auto; min-width: 0; }
+    .mobile-new-message-name { font-weight: 700; font-size: 15px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mobile-new-message-preview { opacity: .86; font-size: 14px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @keyframes mobile-notice-in { from { transform: translateY(-12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @media (max-width: 768px) {
+      .mobile-new-message { top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; right: 12px; width: auto; }
+    }
+
+    /* Topo celular invertido (teste): ID a esquerda, nome ocupando a frente */
+    @media (max-width: 768px) {
+      .header-identity { width: 100%; }
+      .header-identity .peer-id-text { order: 1; flex: 0 0 auto; white-space: nowrap; }
+      .header-identity .username { order: 2; flex: 1 1 0; min-width: 0; max-width: 100%; display: block; height: auto; overflow: visible; text-align: center; white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; }
+      .header-identity .user-name-form { order: 2; flex: 1 1 auto; min-width: 0; }
+    }
+</style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>
   <div id="root"></div>
@@ -1965,7 +2009,10 @@
       visiblePeers,
       cancelTransfer,
       contacts,
-      onAddContact
+      onAddContact,
+      unreadCounts,
+      mobileView,
+      setMobileView
     }) => {
       const messagesEndRef = useRef(null);
       const emojiPanelRef = useRef(null);
@@ -1973,6 +2020,15 @@
       // Offline por mais de 10s some da lista de conversas; volta sozinho
       // ao reconectar ou receber mensagem. Historico nao e apagado.
       const [offlineHidden, setOfflineHidden] = useState(() => new Set());
+      // Telinha so celular: 'list' mostra Chats, 'chat' mostra a conversa.
+      // No computador as duas aparecem lado a lado, como sempre (CSS).
+      const prevSelectedRef = useRef(null);
+      useEffect(() => {
+        if (selectedContact && selectedContact !== prevSelectedRef.current) {
+          setMobileView('chat');
+        }
+        prevSelectedRef.current = selectedContact;
+      }, [selectedContact]);
       const [addContactFor, setAddContactFor] = useState(null);
       const [addContactName, setAddContactName] = useState('');
       const offlineTimersRef = useRef(new Map());
@@ -2259,7 +2315,7 @@
 
       return (
         <div className="chat-manager">
-          <div className="chat-main-container">
+          <div className={"chat-main-container " + (mobileView === 'chat' ? 'mobile-chat' : 'mobile-list')}>
             <div className="conversations-list" data-testid="conversations-list">
               <h4 style={{ padding: '10px', margin: '0', borderBottom: '1px solid #eee' }}>Chats</h4>
               {conversationPeers.length === 0 ? (
@@ -2279,7 +2335,7 @@
                     <div
                       key={item.peer}
                       className={'conversation-item' + (isSelected ? ' selected' : '')}
-                      onClick={() => setSelectedContact(item.peer)}
+                      onClick={() => { setSelectedContact(item.peer); setMobileView('chat'); }}
                       tabIndex={0}
                       role="button"
                       aria-label={'Open chat with ' + getContactName(item.peer) + (isSelected ? ' (selecionada)' : '')}
@@ -2288,6 +2344,7 @@
                         if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) {
                           e.preventDefault();
                           setSelectedContact(item.peer);
+                          setMobileView('chat');
                         }
                       }}
                       data-testid="conversation-item"
@@ -2295,7 +2352,12 @@
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div>
-                          <div className="conversation-name">{getContactName(item.peer)}</div>
+                          <div className="conversation-name-row">
+                            <div className="conversation-name">{getContactName(item.peer)}</div>
+                            {unreadCounts && unreadCounts[item.peer] > 0 && (
+                              <span className="unread-badge" data-testid="unread-badge" aria-label={unreadCounts[item.peer] + ' unread messages'}>{unreadCounts[item.peer] > 99 ? '99+' : unreadCounts[item.peer]}</span>
+                            )}
+                          </div>
                           <div className="conversation-peer-id">{item.peer}</div>
                           <div className={'conversation-status' + (item.open ? '' : ' connecting')}>
                             {item.open ? '● online' : item.pending ? 'conectando...' : '● offline'}
@@ -2389,6 +2451,7 @@
             </div>
             <div className="chat-messages-container">
               <div className="chat-header">
+                <button type="button" className="mobile-back-button" onClick={() => setMobileView('list')} aria-label="Back to chats">← Back</button>
                 <div className="chat-header-title">
                   {selectedContact ? getContactName(selectedContact) : 'No chat selected'}
                 </div>
@@ -2404,7 +2467,7 @@
                           onClick={() => connectToPeer(selectedContact)}
                           data-testid="reconnect-button"
                         >
-                          <i className="fas fa-sync-alt"></i> Reconectar
+                          <i className="fas fa-sync-alt"></i> Reconnect
                         </button>
                       </span>
                     )
@@ -2523,7 +2586,7 @@
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder={
                       selectedContact
-                        ? 'Mensagem para ' + getContactName(selectedContact) + '...'
+                        ? 'Message to ' + getContactName(selectedContact) + '...'
                         : 'Select a contact...'
                     }
                     onKeyDown={(e) => {
@@ -3014,6 +3077,38 @@
         return value === '1';
       });
       const [toasts, setToasts] = useState([]);
+      // Aviso de mensagem nova + nao lidas: celular e computador,
+      // encaixados no visual atual, sem mudar o padrao do desktop.
+      const [mobileView, setMobileView] = useState('list');
+      const [unreadCounts, setUnreadCounts] = useState({});
+      const [mobileNotice, setMobileNotice] = useState(null);
+      const selectedContactRef = useRef(null);
+      const showContactsRef = useRef(false);
+      const mobileViewRef = useRef('list');
+      const messagesRef = useRef(messages);
+      useEffect(() => { selectedContactRef.current = selectedContact; }, [selectedContact]);
+      useEffect(() => { showContactsRef.current = showContacts; }, [showContacts]);
+      useEffect(() => { mobileViewRef.current = mobileView; }, [mobileView]);
+      useEffect(() => { messagesRef.current = messages; }, [messages]);
+      // Abrir a conversa zera as nao lidas dela.
+      useEffect(() => {
+        const isMobileNow = typeof window !== 'undefined' && window.matchMedia &&
+          window.matchMedia('(max-width: 768px)').matches;
+        if (selectedContact && !showContacts && (!isMobileNow || mobileView === 'chat')) {
+          setUnreadCounts((prev) => {
+            if (!prev[selectedContact]) return prev;
+            const next = { ...prev };
+            delete next[selectedContact];
+            return next;
+          });
+        }
+      }, [mobileView, selectedContact, showContacts]);
+      // Avisinho some sozinho em poucos segundos se for ignorado.
+      useEffect(() => {
+        if (!mobileNotice) return undefined;
+        const timer = setTimeout(() => setMobileNotice(null), 4500);
+        return () => clearTimeout(timer);
+      }, [mobileNotice]);
 
       const peerRef = useRef(null);
       const connectionsRef = useRef([]);
@@ -3441,9 +3536,34 @@
         }
 
         if (messageToAdd) {
+          const alreadyHave = messagesRef.current.some((m) => m.id === messageToAdd.id);
           setMessages((prev) =>
             prev.some((m) => m.id === messageToAdd.id) ? prev : [...prev, messageToAdd].slice(-3000)
           );
+          // Mensagem de outra conversa (grupo/servidor tambem) conta nao
+          // lida e mostra avisinho discreto, no celular e no computador.
+          // Conversa aberta e visivel nao conta. Sem som.
+          if (!alreadyHave) {
+            const isMobileNow = typeof window !== 'undefined' && window.matchMedia &&
+              window.matchMedia('(max-width: 768px)').matches;
+            const conversationVisible = !showContactsRef.current &&
+              selectedContactRef.current === fromPeer &&
+              (!isMobileNow || mobileViewRef.current === 'chat');
+            if (!conversationVisible) {
+              setUnreadCounts((prev) => ({ ...prev, [fromPeer]: (prev[fromPeer] || 0) + 1 }));
+              const preview = messageToAdd.type === 'file'
+                ? 'New file: ' + (messageToAdd.fileName || '')
+                : messageToAdd.type === 'audio'
+                  ? 'New audio'
+                  : String(messageToAdd.text || '').slice(0, 90);
+              setMobileNotice({
+                peer: fromPeer,
+                name: messageToAdd.senderName || getContactName(fromPeer),
+                preview,
+                key: messageToAdd.id
+              });
+            }
+          }
         }
       };
 
@@ -4674,7 +4794,31 @@
               cancelTransfer={cancelTransfer}
               contacts={contacts}
               onAddContact={addContact}
+              unreadCounts={unreadCounts}
+              mobileView={mobileView}
+              setMobileView={setMobileView}
             />
+          )}
+
+          {mobileNotice && (
+            <button
+              type="button"
+              className="mobile-new-message"
+              data-testid="mobile-new-message"
+              aria-label={'New message from ' + mobileNotice.name + '. Open chat.'}
+              onClick={() => {
+                const peer = mobileNotice.peer;
+                setMobileNotice(null);
+                setShowContacts(false);
+                setSelectedContact(peer);
+                setMobileView('chat');
+              }}
+            >
+              <div className="mobile-new-message-text">
+                <div className="mobile-new-message-name">{mobileNotice.name}</div>
+                <div className="mobile-new-message-preview">{mobileNotice.preview}</div>
+              </div>
+            </button>
           )}
 
           <div className="toast-container" role="status" aria-live="polite">
