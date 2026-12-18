@@ -1097,7 +1097,15 @@
       .chat-main-container { align-items: stretch; }
       .conversations-list { width: 100%; flex: 0 1 auto; align-self: stretch; box-sizing: border-box; }
     }
-  </style>
+  
+    /* Topo celular invertido (teste): ID a esquerda, nome ocupando a frente */
+    @media (max-width: 768px) {
+      .header-identity { width: 100%; }
+      .header-identity .peer-id-text { order: 1; flex: 0 0 auto; white-space: nowrap; }
+      .header-identity .username { order: 2; flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center; white-space: normal !important; overflow-wrap: break-word; }
+      .header-identity .user-name-form { order: 2; flex: 1 1 auto; min-width: 0; }
+    }
+</style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>
   <div id="root"></div>
