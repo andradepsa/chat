@@ -1,25 +1,27 @@
 # Portos Seguros — Chat K10
 
-Versões aprovadas por Paulo Sérgio de Andrade. A gente deixa três portos seguros para se garantir. Quando precisar restaurar, restaura um deles, do mais novo para o mais antigo.
+Versões aprovadas por Paulo Sérgio de Andrade. Sempre três portos seguros, nunca mais de três. Quando precisar restaurar, restaura um deles, do mais novo para o mais antigo. Sempre que um novo entrar em produção e estiver tudo correto, escrever o porto seguro.
 
-## Porto Seguro 2 — atual, aprovado em 18/12/2026
+## Porto Seguro 3 — atual, aprovado em 18/12/2026
 
-Modelo novo, barra única com tudo numa linha só, cada item separado com plano de fundo em cinza degradê, sem a escrita "servidor: online" e sem "aba própria". Aprovado na página de teste e colocado em produção em 18/12/2026.
+Barra única cinza degradê, agenda com barrinha de rolagem, lixeirinha profissional e botão de editar contato, faixa de cada contato até o editar e a lixeira, todos os textos em inglês. Aprovado na página de teste e colocado em produção em 18/12/2026.
 
 - Chat com login Google: `Chat Desktop.HTML`
 - Chat sem login: `Chat Desktop-SEMLOGIN.HTML`
+- Commit: `a0c74d9` — "Chat K10: agenda rolagem editar contato e textos em ingles aprovados"
+
+## Porto Seguro 2 — aprovado em 18/12/2026
+
+Modelo novo, barra única com tudo numa linha só, cada item separado com plano de fundo em cinza degradê, sem a escrita "servidor: online" e sem "aba própria".
+
 - Commit: `d253950` — "Chat K10: barra unica cinza em degrade aprovada pelo Paulo"
 
-## Porto Seguro 1 — anterior, aprovado em 18/12/2026 às 09:39
+## Porto Seguro 1 — aprovado em 18/12/2026 às 09:39
 
 Dimensionamento equilibrado, topo compacto e área de conversa grande, painéis preenchendo a tela, botãozinho discreto de atualizar, bolinha verde/amarela Google.
 
-- Commit dos dois chats: `7e5cf3d` — "Chat K10: balanced sizing, compact top and bigger conversation"
-
-## Porto Seguro 3
-
-Reservado para a próxima versão aprovada pelo Paulo.
+- Commit: `7e5cf3d` — "Chat K10: balanced sizing, compact top and bigger conversation"
 
 ## Regra
 
-Mudança nenhuma direto em produção: primeiro na página de teste (`teste/`), Paulo visualiza e aprova, só depois vai para produção, para o usuário final. Antes de mudar, mostrar o código completo para ele baixar, abrir, conferir e aprovar. Imagem não serve para aprovar, tem que ser o código.
+Mudança nenhuma direto em produção: primeiro na página de teste (`teste/`), Paulo visualiza e aprova, só depois vai para produção, para o usuário final. Todo texto do programa em inglês. Antes de mudar, mostrar o código completo para ele baixar, abrir, conferir e aprovar.
