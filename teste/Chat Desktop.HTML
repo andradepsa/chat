@@ -2743,7 +2743,7 @@
                   setSilentStatus('');
                   setError('');
                 } else if (response && response.error) {
-                  if (!APP_STORAGE.getItem(GOOGLE_SESSION_KEY)) setError('Não foi possível autorizar o acesso Google. Clique em Entrar com Google.');
+                  if (!APP_STORAGE.getItem(GOOGLE_SESSION_KEY)) setError('Could not authorize Google access. Click Sign in with Google.');
                   else { setGoogleConnected(false); setSilentStatus('Aplicativo aberto. A sincronização da agenda será retomada quando o Google autorizar novamente.'); }
                 }
               } catch (err) {
@@ -2846,11 +2846,12 @@
             <h1>Chat K10</h1>
             <p>Sign in with your Google Account to load your name, your ID and your private contacts.</p>
             <button className="google-auth-button" onClick={login} disabled={busy} aria-busy={busy}>
-              {busy ? 'Conectando ao Google…' : 'Entrar com Google'}
+              {busy ? 'Connecting to Google…' : 'Sign in with Google'}
             </button>
-            {(account || hasSavedSession) && <div className="google-account-line">Conta: {(account && account.email) || APP_STORAGE.getItem(GOOGLE_EMAIL_KEY) || (() => { try { return window.localStorage.getItem(GOOGLE_EMAIL_KEY) || ''; } catch (e) { return ''; } })()}</div>}
+            {(account || hasSavedSession) && <div className="google-account-line">Account: {(account && account.email) || APP_STORAGE.getItem(GOOGLE_EMAIL_KEY) || (() => { try { return window.localStorage.getItem(GOOGLE_EMAIL_KEY) || ''; } catch (e) { return ''; } })()}</div>}
             {error && <p className="google-auth-error" role="alert">{error}</p>}
             {silentStatus && <p role="status" style={{fontSize:'12px',color:'#5f6368'}}>{silentStatus}</p>}
+            <div style={{marginTop:'16px'}}><a href="index.html?choose" style={{color:'#0b63d6',fontSize:'14px',fontWeight:'600',textDecoration:'none'}}>← Back to main screen</a></div>
             <p style={{fontSize:'12px',marginTop:'20px'}}>Only contacts are synced to Google Drive. Messages and media stay on this device and in P2P connections.</p>
           </div>
         </div>
