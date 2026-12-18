@@ -39,47 +39,20 @@
     }
     .header-buttons {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
     .header-button {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
+      background: none;
+      border: none;
       color: white;
-      font-size: 15px;
-      line-height: 1;
+      font-size: 18px;
       cursor: pointer;
-      height: 34px;
-      min-width: 38px;
-      padding: 0 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-sizing: border-box;
-      transition: background-color .15s ease;
+      padding: 4px 8px;
+      border-radius: 4px;
     }
     .header-button:hover {
-      background-color: rgba(255,255,255,0.25);
+      background-color: rgba(255,255,255,0.15);
     }
-    .header-status {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: white;
-      font-size: 14px;
-      line-height: 1;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-sizing: border-box;
-      cursor: pointer;
-      user-select: none;
-    }
-    .header-status:hover { background-color: rgba(255,255,255,0.25); }
     .user-info-container {
       background-color: white;
       padding: 15px;
@@ -961,38 +934,6 @@
       .conversations-list { max-height: 16dvh; }
       .chat-header { padding: 4px 10px; }
       .chat-input-container { padding-top: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
-    }
-
-    /* Visual caprichado 2026-12-18 */
-    body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: linear-gradient(180deg,#eaf2fb 0%,#f5f7fa 320px); color:#17233b; }
-    #root { padding: 18px; }
-    .app-header { background: linear-gradient(90deg,#0b63d6,#0a8fe0); border-radius:16px; padding:14px 20px; margin-bottom:14px; box-shadow:0 10px 24px rgba(11,99,214,.28); }
-    .app-title { font-size:25px; font-weight:700; letter-spacing:.2px; }
-    .user-info-container, .peer-id-container { border-radius:14px; border:1px solid #e3eaf4; box-shadow:0 4px 14px rgba(23,35,59,.07); padding:14px 18px; margin-bottom:12px; }
-    .username { font-size:16px; letter-spacing:.2px; }
-    .user-edit-button, .peer-id-container button { border-radius:999px; padding:6px 14px; font-weight:600; background:#0b63d6; }
-    .user-edit-button:hover, .peer-id-container button:hover { background:#094fae; }
-    .sync-banner { border-radius:12px; border:1px solid #f2d492; background:#fff8e6; padding:12px 16px; margin-bottom:12px; box-shadow:0 4px 14px rgba(23,35,59,.05); }
-    .sync-banner button { border-radius:999px; padding:7px 14px; font-weight:600; }
-    .status-chip { border-radius:999px !important; font-weight:600; }
-
-    /* Cabe na tela em qualquer tamanho, sem barra de rolagem da pagina */
-    html, body { height: 100%; }
-    body { overflow: hidden; }
-    #root { height: 100vh; height: 100dvh; display: flex; flex-direction: column; box-sizing: border-box; }
-    .app-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    .chat-main-container { flex: 1; min-height: 0; height: auto; }
-    .conversations-list, .chat-messages-container { min-height: 0; border-radius:14px; border:1px solid #e3eaf4; box-shadow:0 4px 14px rgba(23,35,59,.07); }
-    .chat-messages { min-height: 0; }
-
-    /* Janela estreita: nada espreme nem some */
-    .app-header { flex-wrap: wrap; gap: 8px; }
-    .header-buttons { flex-wrap: wrap; }
-    .conversations-list { width: clamp(180px, 28vw, 300px); flex: none; }
-    @media (max-width: 900px) {
-      .chat-main-container { gap: 10px; }
-      .user-info-container, .peer-id-container { padding: 10px 12px; }
-      .app-title { font-size: 20px; }
     }
   </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
@@ -4066,8 +4007,6 @@
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
             <div className="header-buttons">
-              <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'14px' }}>Server</a>
-              <span data-testid="google-connection-status" role="status" title="Not connected to Google. Your contacts are saved only on this device. Double click to enter with Google." aria-label="Not connected to Google" onDoubleClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} className="header-status">🟡 Google</span>
               <button
                 onClick={() => setShowContacts(true)}
                 className="header-button"
@@ -4140,6 +4079,10 @@
                 Copiar
               </button>
             </div>
+          </div>
+
+          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', margin:'4px 0' }}>
+            <span title="You are not connected to Google. Your contacts are saved only on this device. Click to enter with Google." aria-label="Not connected to Google. Click to enter with Google." onClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} style={{ fontSize:'14px', cursor:'pointer' }}>🟡</span>
           </div>
 
           {(remoteVideoStreams.length > 0 || isLocalVideoVisible) && (
