@@ -4313,6 +4313,7 @@
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
             <div className="header-buttons">
+              <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'13px' }}>Server</a>
               <span data-testid="google-connection-status" role="status" title={googleConnected ? "Connected to Google. Your contacts are being saved. Double click to disconnect." : "Not connected to Google. Your contacts are not being saved. Double click to connect."} aria-label={googleConnected ? "Connected to Google" : "Not connected to Google"} onDoubleClick={() => { if (googleConnected) { if (window.confirm("Disconnect from Google?")) onDisconnect(); } else if (onReconnectGoogle) onReconnectGoogle(); }} style={{ cursor:'pointer', fontSize:'14px', display:'inline-flex', alignItems:'center', gap:'6px', padding:'6px 10px' }}>{googleConnected ? '🟢' : '🟡'} Google</span>
               <button
                 onClick={() => setShowContacts(true)}

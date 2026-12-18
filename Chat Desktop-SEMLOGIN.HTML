@@ -4007,6 +4007,7 @@
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
             <div className="header-buttons">
+              <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'13px' }}>Server</a>
               <span data-testid="google-connection-status" role="status" title="Not connected to Google. Your contacts are saved only on this device. Double click to enter with Google." aria-label="Not connected to Google" onDoubleClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} style={{ cursor:'pointer', fontSize:'14px', display:'inline-flex', alignItems:'center', gap:'6px', padding:'6px 10px' }}>🟡 Google</span>
               <button
                 onClick={() => setShowContacts(true)}
