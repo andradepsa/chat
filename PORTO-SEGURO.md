@@ -1,26 +1,25 @@
-# Porto Seguro — Chat K10
+# Portos Seguros — Chat K10
 
-Versão aprovada por Paulo Sérgio de Andrade em 18/12/2026, às 09:39 (horário de Brasília).
+Versões aprovadas por Paulo Sérgio de Andrade. A gente deixa três portos seguros para se garantir. Quando precisar restaurar, restaura um deles, do mais novo para o mais antigo.
 
-Esta é a versão correta e segura do Chat K10, a atual, com o dimensionamento corrigido. Quando precisar restaurar, é esta versão que deve ser restaurada.
+## Porto Seguro 2 — atual, aprovado em 18/12/2026
 
-## Arquivos aprovados
+Modelo novo, barra única com tudo numa linha só, cada item separado com plano de fundo em cinza degradê, sem a escrita "servidor: online" e sem "aba própria". Aprovado na página de teste e colocado em produção em 18/12/2026.
 
 - Chat com login Google: `Chat Desktop.HTML`
 - Chat sem login: `Chat Desktop-SEMLOGIN.HTML`
-- Commit aprovado dos dois: `7e5cf3d` — "Chat K10: balanced sizing, compact top and bigger conversation"
+- Commit: `d253950` — "Chat K10: barra unica cinza em degrade aprovada pelo Paulo"
 
-## O que esta versão tem
+## Porto Seguro 1 — anterior, aprovado em 18/12/2026 às 09:39
 
-- Dimensionamento equilibrado: topo compacto e área de conversa grande, sem o problema de dimensionamento da versão anterior.
-- Painéis de Conversas e da conversa preenchendo a tela inteira, sem espaço vazio embaixo.
-- Botãozinho discreto de atualizar (↻) lá em cima, do lado dos Contatos, que força a versão mais nova.
-- Bolinha verde/amarela com a palavra Google indicando conectado ou desconectado.
-- Botão Server discreto lá em cima.
-- Autorização do Google guardada entre uma entrada e outra.
-- ID de 10 caracteres somente.
-- Limite de arquivo de 10 MB.
+Dimensionamento equilibrado, topo compacto e área de conversa grande, painéis preenchendo a tela, botãozinho discreto de atualizar, bolinha verde/amarela Google.
+
+- Commit dos dois chats: `7e5cf3d` — "Chat K10: balanced sizing, compact top and bigger conversation"
+
+## Porto Seguro 3
+
+Reservado para a próxima versão aprovada pelo Paulo.
 
 ## Regra
 
-Nenhuma mudança entra sem a autorização clara do Paulo. Antes de mudar, mostrar o código completo para ele baixar, abrir, conferir e aprovar. Imagem não serve para aprovar, tem que ser o código.
+Mudança nenhuma direto em produção: primeiro na página de teste (`teste/`), Paulo visualiza e aprova, só depois vai para produção, para o usuário final. Antes de mudar, mostrar o código completo para ele baixar, abrir, conferir e aprovar. Imagem não serve para aprovar, tem que ser o código.
