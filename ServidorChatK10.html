@@ -606,10 +606,7 @@
         if (!conn) return;
         pendingConnectionsRef.current.delete(peerIdToReject);
         setPendingConnections(Array.from(pendingConnectionsRef.current.keys()));
-        // Sinaliza a recusa antes de fechar: o chat marca o servidor como
-        // recusado e nao tenta reconectar sozinho.
-        try { conn.send({ type: 'server-reject' }); } catch (e) { /* canal morto */ }
-        setTimeout(() => { try { conn.close(); } catch (e) { /* noop */ } }, 300);
+        try { conn.close(); } catch (e) { /* noop */ }
       };
 
       const setupConnection = (conn) => {
@@ -617,8 +614,7 @@
         // nao derrubar o servidor.
         if (pendingConnectionsRef.current.size + connectingConnectionsRef.current.size >= MAX_PENDING_CONNECTIONS) {
           conn.on('open', () => {
-            try { conn.send({ type: 'server-reject' }); } catch (e) { /* canal morto */ }
-            setTimeout(() => { try { conn.close(); } catch (e) { /* noop */ } }, 300);
+            try { conn.close(); } catch (e) { /* noop */ }
           });
           return;
         }
@@ -628,8 +624,7 @@
           connectingConnectionsRef.current.delete(conn);
           if (pendingConnectionsRef.current.size >= MAX_PENDING_CONNECTIONS &&
               pendingConnectionsRef.current.get(conn.peer) !== conn) {
-            try { conn.send({ type: 'server-reject' }); } catch (e) { /* canal morto */ }
-            setTimeout(() => { try { conn.close(); } catch (e) { /* noop */ } }, 300);
+            try { conn.close(); } catch (e) { /* noop */ }
             return;
           }
           // Sem excecao: mesmo quem ja foi aprovado antes espera de novo.

@@ -1135,6 +1135,18 @@
     .dark-mode .contacts-list .peer-item:hover { background: #262626; }
     .dark-mode .contacts-list .peer-item:nth-child(even):hover { background: #eaf2fb; color: #10233f; }
     .dark-mode .contacts-list .peer-item:nth-child(even):hover .icon-btn { color: #33465f; border-color: #b9c9dc; }
+
+    /* Barra inferior e titulo da conversa no celular (teste) */
+    @media (max-width: 768px) {
+      html, body { height: 100%; }
+      #root { height: 100vh; height: 100dvh; height: 100svh; max-height: 100svh; padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); box-sizing: border-box; }
+      .app-shell, .chat-manager, .chat-main-container, .chat-messages-container { min-height: 0; }
+      .chat-messages { flex: 1 1 auto; min-height: 0; }
+      .chat-input-container { flex: none; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+      .chat-header { flex-wrap: wrap; align-items: center; }
+      .chat-header-title { flex: 1 1 120px; min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; word-break: break-word; line-height: 1.25; }
+      .chat-header-status { flex: 0 1 auto; min-width: 0; }
+    }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>
@@ -3146,7 +3158,6 @@
       const serverPeersRef = useRef(new Set());
       const quotaWarnedRef = useRef(false);
       const autoReconnectAtRef = useRef(new Map());
-      const rejectedServersRef = useRef(new Set()); // servidor recusou: sem reconexao automatica
       const silentPendingRef = useRef(new Set());
       const offlineGraceRef = useRef(new Map());
 
@@ -3384,22 +3395,6 @@
 
       const handleIncomingData = (data, fromPeer) => {
         if (!data || typeof data !== 'object' || Array.isArray(data)) return;
-        if (data.type === 'server-reject') {
-          // Servidor recusou: some da lista e NAO volta sozinho. So volta
-          // se a pessoa chamar manualmente pela agenda/contatos.
-          rejectedServersRef.current.add(fromPeer);
-          serverPeersRef.current.delete(fromPeer);
-          clearPending(fromPeer);
-          setVisiblePeers((prev) => prev.filter((pid) => pid !== fromPeer));
-          if (selectedContactRef.current === fromPeer) {
-            setSelectedContact(null);
-            setMobileView('list');
-          }
-          const rejectedConn = connectionsRef.current.find((c) => c.peer === fromPeer);
-          if (rejectedConn) { try { rejectedConn.close(); } catch (err) { /* ja fechada */ } }
-          notify('The server declined the connection. Open Contacts to try again.', 'info');
-          return;
-        }
         if (data.type === 'server-info') {
           if (!serverPeersRef.current.has(fromPeer)) {
             serverPeersRef.current.add(fromPeer);
@@ -4169,8 +4164,6 @@
       const connectToPeer = (targetId, options) => {
         const auto = !!(options && options.auto);
         const clean = String(targetId || '').trim().toUpperCase();
-        if (auto && rejectedServersRef.current.has(clean)) return false;
-        if (!auto) rejectedServersRef.current.delete(clean); // chamada manual limpa a recusa
         if (!auto && isValidPeerIdFormat(clean)) markConversationVisible(clean);
         if (!isValidPeerIdFormat(clean)) {
           if (!auto) notify('ID inválido para conexão.', 'error');
@@ -4225,7 +4218,6 @@
           (contactsRef.current || []).forEach((contact, index) => {
             const target = contact && contact.peerId;
             if (!target || target === peerIdRef.current) return;
-            if (rejectedServersRef.current.has(target)) return;
             if (connectionsRef.current.some((c) => c.peer === target && c.open)) return;
             if (pendingConnectionsRef.current.has(target)) return;
             const last = autoReconnectAtRef.current.get(target) || 0;
