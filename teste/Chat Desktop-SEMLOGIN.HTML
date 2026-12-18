@@ -1122,6 +1122,10 @@
     /* Contraste faixa clara dos contatos no modo escuro (teste): celular e desktop */
     .dark-mode .contacts-list .peer-item:nth-child(even) { color: #10233f; }
     .dark-mode .contacts-list .peer-item:nth-child(even) .icon-btn { color: #33465f; border-color: #b9c9dc; }
+    /* Hover da faixa no modo escuro: fundo nao clareia com texto claro */
+    .dark-mode .contacts-list .peer-item:hover { background: #262626; }
+    .dark-mode .contacts-list .peer-item:nth-child(even):hover { background: #eaf2fb; color: #10233f; }
+    .dark-mode .contacts-list .peer-item:nth-child(even):hover .icon-btn { color: #33465f; border-color: #b9c9dc; }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>
