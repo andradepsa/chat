@@ -4284,6 +4284,7 @@
           />
           <div className="app-header">
             <span className="header-identity" style={{ display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap', color:'white', flex:1, minWidth:0 }}>
+              <span className="peer-id-text" data-testid="peer-id-display" title="Double click to copy your ID" onDoubleClick={copyPeerId} style={{ color:'white', cursor:'pointer', fontSize:'14px', fontWeight:'normal', whiteSpace:'nowrap' }}>Your ID: <b>{peerId || 'gerando...'}</b></span>
               {editingName ? (
                 <span className="user-name-form">
                   <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') saveUserName(); }} placeholder="Type your name" maxLength={MAX_NAME_LEN + 10} autoFocus aria-label="Your name" data-testid="name-input" />
@@ -4292,7 +4293,6 @@
               ) : (
                 <span className="username" data-testid="username-display" title="Double click to edit your name" onDoubleClick={() => setEditingName(true)} style={{ color:'white', cursor:'pointer', fontSize:'14px', whiteSpace:'nowrap' }}>{userName}</span>
               )}
-              <span className="peer-id-text" data-testid="peer-id-display" title="Double click to copy your ID" onDoubleClick={copyPeerId} style={{ color:'white', cursor:'pointer', fontSize:'14px', fontWeight:'normal', whiteSpace:'nowrap' }}>Your ID: <b>{peerId || 'gerando...'}</b></span>
               </span>
             <div className="header-buttons">
               <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'14px' }}>Server</a>
