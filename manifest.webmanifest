@@ -3,7 +3,7 @@
   "short_name": "Chat K10",
   "description": "Messages, voice and video calls between people, right in your browser.",
   "lang": "en",
-  "start_url": "./Chat%20Desktop-SEMLOGIN.HTML",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
