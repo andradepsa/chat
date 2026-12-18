@@ -2485,6 +2485,8 @@
     let googleAccount = null;
     const GOOGLE_SESSION_KEY = 'chatk10_google_session_' + APP_INSTANCE;
     const GOOGLE_EMAIL_KEY = 'chatk10_google_email_' + APP_INSTANCE;
+    const GOOGLE_TOKEN_KEY = 'chatk10_google_token_' + APP_INSTANCE;
+    const GOOGLE_TOKEN_EXP_KEY = 'chatk10_google_token_exp_' + APP_INSTANCE;
 
     const googleApi = async (url, options = {}) => {
       if (!googleAccessToken) throw new Error('Sua sessão Google expirou. Entre novamente.');
@@ -2555,6 +2557,11 @@
       const finishLogin = async (tokenResponse) => {
         if (!tokenResponse || !tokenResponse.access_token) throw new Error('O Google não retornou um token de acesso.');
         googleAccessToken = tokenResponse.access_token;
+        try {
+          const exp = Date.now() + ((tokenResponse.expires_in ? Number(tokenResponse.expires_in) : 3600) - 120) * 1000;
+          window.localStorage.setItem(GOOGLE_TOKEN_KEY, googleAccessToken);
+          window.localStorage.setItem(GOOGLE_TOKEN_EXP_KEY, String(exp));
+        } catch (e) { /* noop */ }
         const profile = await googleApi('https://www.googleapis.com/oauth2/v3/userinfo');
         if (!profile || !profile.sub) throw new Error('Não foi possível identificar sua Conta Google.');
         googleAccount = profile;
@@ -2661,11 +2668,21 @@
           return;
         }
         setSilentAttempted(true);
+        try {
+          const savedToken = window.localStorage.getItem(GOOGLE_TOKEN_KEY);
+          const savedExp = Number(window.localStorage.getItem(GOOGLE_TOKEN_EXP_KEY) || 0);
+          if (savedToken && savedExp > Date.now()) {
+            finishLogin({ access_token: savedToken, expires_in: Math.floor((savedExp - Date.now()) / 1000) + 120 })
+              .then(() => { setSilentStatus(''); setError(''); })
+              .catch(() => { try { window.localStorage.removeItem(GOOGLE_TOKEN_KEY); window.localStorage.removeItem(GOOGLE_TOKEN_EXP_KEY); } catch (e) {} });
+            return;
+          }
+        } catch (e) { /* segue para reconexao silenciosa */ }
         let tries = 0;
         const trySilent = () => {
           tries += 1;
           if (window.google && google.accounts && google.accounts.oauth2) {
-            try { createTokenClient().requestAccessToken({ prompt: '' }); }
+            try { createTokenClient().requestAccessToken({ prompt: '', hint: (() => { try { return window.localStorage.getItem(GOOGLE_EMAIL_KEY) || undefined; } catch (e) { return undefined; } })() }); }
             catch (err) { console.warn('Reconexão silenciosa Google:', err); setGoogleConnected(false); setSilentStatus('Aplicativo aberto. A agenda pode precisar de nova autorização.'); }
           } else if (tries < 20) {
             setTimeout(trySilent, 250);
@@ -2683,7 +2700,7 @@
         const timer = setInterval(() => {
           try {
             if (window.localStorage.getItem(GOOGLE_SESSION_KEY) === '1' && window.google && google.accounts && google.accounts.oauth2) {
-              createTokenClient().requestAccessToken({ prompt: '' });
+              createTokenClient().requestAccessToken({ prompt: '', hint: (() => { try { return window.localStorage.getItem(GOOGLE_EMAIL_KEY) || undefined; } catch (e) { return undefined; } })() });
             }
           } catch (e) { /* o aviso de desconectado cobre a falha */ }
         }, 45 * 60 * 1000);
@@ -2695,6 +2712,8 @@
         try {
           window.localStorage.removeItem(GOOGLE_SESSION_KEY);
           window.localStorage.removeItem(GOOGLE_EMAIL_KEY);
+          window.localStorage.removeItem(GOOGLE_TOKEN_KEY);
+          window.localStorage.removeItem(GOOGLE_TOKEN_EXP_KEY);
         } catch (_) {}
         if (googleAccessToken && window.google && google.accounts && google.accounts.oauth2 &&
             typeof google.accounts.oauth2.revoke === 'function') {
