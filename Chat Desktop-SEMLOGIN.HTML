@@ -4065,18 +4065,6 @@
           />
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
-            <span className="header-identity" style={{ display:'flex', alignItems:'center', gap:'16px', flexWrap:'wrap', color:'white' }}>
-              {editingName ? (
-                <span className="user-name-form">
-                  <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') saveUserName(); }} placeholder="Digite seu nome" maxLength={MAX_NAME_LEN + 10} autoFocus aria-label="Seu nome" data-testid="name-input" />
-                  <button onClick={saveUserName} disabled={!userName.trim()} data-testid="save-name-button">Salvar</button>
-                </span>
-              ) : (
-                <span className="username" data-testid="username-display" title="Double click to edit your name" onDoubleClick={() => setEditingName(true)} style={{ color:'white', cursor:'pointer', fontSize:'14px' }}>{userName}</span>
-              )}
-              <span className="peer-id-text" data-testid="peer-id-display" title="Double click to copy your ID" onDoubleClick={copyPeerId} style={{ color:'white', cursor:'pointer', fontSize:'14px', fontWeight:'normal' }}>Seu ID: <b>{peerId || 'gerando...'}</b></span>
-              {serverStatusChip}
-            </span>
             <div className="header-buttons">
               <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'14px' }}>Server</a>
               <span data-testid="google-connection-status" role="status" title="Not connected to Google. Your contacts are saved only on this device. Double click to enter with Google." aria-label="Not connected to Google" onDoubleClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} className="header-status">🟡 Google</span>
@@ -4101,6 +4089,58 @@
             </div>
           </div>
 
+          <div className="user-info-container">
+            {editingName ? (
+              <div className="user-name-form">
+                <input
+                  type="text"
+                  value={userName}
+                  onChange={(e) => setUserName(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') saveUserName(); }}
+                  placeholder="Digite seu nome"
+                  maxLength={MAX_NAME_LEN + 10}
+                  autoFocus
+                  aria-label="Seu nome"
+                  data-testid="name-input"
+                />
+                <button
+                  onClick={saveUserName}
+                  disabled={!userName.trim()}
+                  data-testid="save-name-button"
+                >
+                  Salvar
+                </button>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <span className="username" data-testid="username-display">{userName}</span>
+                <button
+                  className="user-edit-button"
+                  onClick={() => setEditingName(true)}
+                  data-testid="edit-name-button"
+                >
+                  Editar
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="peer-id-container">
+            <span className="peer-id-text" data-testid="peer-id-display">
+              Seu ID: {peerId || 'gerando...'}
+            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              {!IS_PRIMARY_TAB && (
+                <span className="status-chip connecting" data-testid="tab-role" title="Esta aba tem um perfil próprio (dados salvos por aba). A primeira aba do arquivo usa o perfil principal.">
+                  aba própria
+                </span>
+              )}
+              {serverStatusChip}
+              <button onClick={copyPeerId} data-testid="copy-id-button">
+                Copiar
+              </button>
+            </div>
+          </div>
 
           {(remoteVideoStreams.length > 0 || isLocalVideoVisible) && (
             <div className="video-container" data-testid="video-container">
