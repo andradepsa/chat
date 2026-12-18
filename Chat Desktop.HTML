@@ -2512,6 +2512,7 @@
       const [busy, setBusy] = useState(false);
       const [error, setError] = useState('');
       const [account, setAccount] = useState(null);
+      const [googleConnected, setGoogleConnected] = useState(null); // null=verificando, true=conectado, false=desconectado
       // A sessao Google mora no localStorage (perfil principal): a segunda
       // aba do mesmo arquivo usa sessionStorage para o perfil proprio, mas
       // nao deve cair no gate pedindo login de novo.
@@ -2531,6 +2532,7 @@
         if (!profile || !profile.sub) throw new Error('Não foi possível identificar sua Conta Google.');
         googleAccount = profile;
         setAccount(profile);
+        setGoogleConnected(true);
         const markSession = () => {
           APP_STORAGE.setItem(GOOGLE_SESSION_KEY, '1');
           APP_STORAGE.setItem(GOOGLE_EMAIL_KEY, profile.email || '');
@@ -2599,18 +2601,18 @@
                   setError('');
                 } else if (response && response.error) {
                   if (!APP_STORAGE.getItem(GOOGLE_SESSION_KEY)) setError('Não foi possível autorizar o acesso Google. Clique em Entrar com Google.');
-                  else setSilentStatus('Aplicativo aberto. A sincronização da agenda será retomada quando o Google autorizar novamente.');
+                  else { setGoogleConnected(false); setSilentStatus('Aplicativo aberto. A sincronização da agenda será retomada quando o Google autorizar novamente.'); }
                 }
               } catch (err) {
                 console.error('Google login/agenda:', err);
                 if (!APP_STORAGE.getItem(GOOGLE_SESSION_KEY)) setError(err.message || 'Falha ao carregar sua agenda.');
-                else setSilentStatus('Aplicativo aberto. Não foi possível atualizar a agenda agora.');
+                else { setGoogleConnected(false); setSilentStatus('Aplicativo aberto. Não foi possível atualizar a agenda agora.'); }
               } finally { setBusy(false); }
             },
             error_callback: (err) => {
               const message = (err && err.message) || 'Não foi possível autorizar o acesso Google.';
               if (!APP_STORAGE.getItem(GOOGLE_SESSION_KEY)) setError(message);
-              else setSilentStatus('Aplicativo aberto. A autorização da agenda precisa ser renovada.');
+              else { setGoogleConnected(false); setSilentStatus('Aplicativo aberto. A autorização da agenda precisa ser renovada.'); }
               setBusy(false);
             }
           });
@@ -2637,15 +2639,29 @@
           tries += 1;
           if (window.google && google.accounts && google.accounts.oauth2) {
             try { createTokenClient().requestAccessToken({ prompt: '' }); }
-            catch (err) { console.warn('Reconexão silenciosa Google:', err); setSilentStatus('Aplicativo aberto. A agenda pode precisar de nova autorização.'); }
+            catch (err) { console.warn('Reconexão silenciosa Google:', err); setGoogleConnected(false); setSilentStatus('Aplicativo aberto. A agenda pode precisar de nova autorização.'); }
           } else if (tries < 20) {
             setTimeout(trySilent, 250);
           } else {
-            setSilentStatus('Aplicativo aberto. Não foi possível reconectar ao Google em segundo plano.');
+            setGoogleConnected(false); setSilentStatus('Aplicativo aberto. Não foi possível reconectar ao Google em segundo plano.');
           }
         };
         trySilent();
       }, []);
+
+      // Renova a autorização em segundo plano antes de expirar (~1h),
+      // para a pessoa fechar e reabrir e continuar conectada.
+      useEffect(() => {
+        if (!ready || !IS_PRIMARY_TAB) return;
+        const timer = setInterval(() => {
+          try {
+            if (window.localStorage.getItem(GOOGLE_SESSION_KEY) === '1' && window.google && google.accounts && google.accounts.oauth2) {
+              createTokenClient().requestAccessToken({ prompt: '' });
+            }
+          } catch (e) { /* o aviso de desconectado cobre a falha */ }
+        }, 45 * 60 * 1000);
+        return () => clearInterval(timer);
+      }, [ready]);
 
       const disconnect = () => {
         try { APP_STORAGE.removeItem(GOOGLE_SESSION_KEY); APP_STORAGE.removeItem(GOOGLE_EMAIL_KEY); } catch (_) {}
@@ -2661,12 +2677,13 @@
         googleAgendaFileId = null;
         googleAccount = null;
         setAccount(null);
+        setGoogleConnected(false);
         setError('');
         setSilentStatus('');
         setReady(false);
       };
 
-      if (ready) return <App onDisconnect={disconnect} syncStatus={silentStatus} onReconnectGoogle={login} />;
+      if (ready) return <App onDisconnect={disconnect} syncStatus={silentStatus} onReconnectGoogle={login} googleConnected={googleConnected} googleEmail={(account && account.email) || (() => { try { return window.localStorage.getItem(GOOGLE_EMAIL_KEY) || ''; } catch (e) { return ''; } })()} />;
       return (
         <div className="google-auth-screen">
           <div className="google-auth-card">
@@ -2702,7 +2719,7 @@
     };
 
     // PARTE 5: Componente Principal App
-    const App = ({ onDisconnect, syncStatus, onReconnectGoogle }) => {
+    const App = ({ onDisconnect, syncStatus, onReconnectGoogle, googleConnected, googleEmail }) => {
       // Se a leitura inicial do armazenamento falhar (transiente), TODA a
       // persistência desta sessão é bloqueada — um estado default vazio nunca
       // pode sobrescrever dados reais que apenas não conseguimos ler.
@@ -4369,6 +4386,15 @@
                 Copiar
               </button>
             </div>
+          </div>
+
+          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap', fontSize:'12px', opacity:0.85, margin:'4px 0' }}>
+            {googleConnected === true && <span>🟢 Google conectado{googleEmail ? ' — ' + googleEmail : ''} · agenda sendo guardada</span>}
+            {googleConnected === false && <span>🟠 Google desconectado — a agenda não está sendo guardada no Drive</span>}
+            {googleConnected === null && <span>⚪ Verificando conexão com o Google…</span>}
+            {googleConnected === false && onReconnectGoogle && (
+              <button type="button" onClick={onReconnectGoogle} data-testid="google-reconnect-button" style={{ fontSize:'12px', padding:'2px 10px' }}>Reconectar</button>
+            )}
           </div>
 
           {syncStatus && (
