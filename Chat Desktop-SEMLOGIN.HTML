@@ -2021,7 +2021,8 @@
       onAddContact,
       unreadCounts,
       mobileView,
-      setMobileView
+      setMobileView,
+      rejectedServers
     }) => {
       const messagesEndRef = useRef(null);
       const emojiPanelRef = useRef(null);
@@ -2471,6 +2472,7 @@
                     ) : (
                       <span className="status-chip offline">
                         ● offline&nbsp;
+                        {!(rejectedServers && rejectedServers.has(selectedContact)) && (
                         <button
                           className="reconnect-button"
                           onClick={() => connectToPeer(selectedContact)}
@@ -2478,6 +2480,7 @@
                         >
                           <i className="fas fa-sync-alt"></i> Reconnect
                         </button>
+                        )}
                       </span>
                     )
                   )}
@@ -3111,6 +3114,7 @@
           notify('The server declined the connection. Open Contacts to try again.', 'error');
           return;
         }
+        if (rejectedServersRef.current.has(fromPeer)) return;
         if (data.type === 'server-info') {
           if (!serverPeersRef.current.has(fromPeer)) {
             serverPeersRef.current.add(fromPeer);
@@ -3811,6 +3815,7 @@
         });
 
         peer.on('connection', (conn) => {
+          if (rejectedServersRef.current.has(conn.peer)) { try { conn.close(); } catch (err) { /* noop */ } return; }
           console.log('PeerJS: conexão de dados recebida de', conn.peer);
           const pendingOut = pendingConnectionsRef.current.get(conn.peer);
           if (pendingOut && pendingOut !== conn && !pendingOut.open) {
@@ -3871,9 +3876,13 @@
 
       const connectToPeer = (targetId, options) => {
         const auto = !!(options && options.auto);
+        const fromContacts = !!(options && options.fromContacts);
         const clean = String(targetId || '').trim().toUpperCase();
-        if (auto && rejectedServersRef.current.has(clean)) return false;
-        if (!auto) rejectedServersRef.current.delete(clean);
+        if (rejectedServersRef.current.has(clean) && !fromContacts) {
+          if (!auto) notify('The server declined the connection. Open Contacts to try again.', 'error');
+          return false;
+        }
+        if (fromContacts) rejectedServersRef.current.delete(clean);
         if (!auto && isValidPeerIdFormat(clean)) markConversationVisible(clean);
         if (!isValidPeerIdFormat(clean)) {
           if (!auto) notify('ID inválido para conexão.', 'error');
@@ -4118,6 +4127,7 @@
       };
 
       const startVoiceCall = async (peerIdToCall) => {
+        if (rejectedServersRef.current.has(peerIdToCall)) { notify('The server declined the connection. Open Contacts to try again.', 'error'); return; }
         markConversationVisible(peerIdToCall);
         if (serverPeersRef.current.has(peerIdToCall)) {
           notify('The group server does not accept calls. Call the contact directly.', 'error');
@@ -4171,6 +4181,7 @@
       };
 
       const toggleVideoCall = async (peerIdToCall) => {
+        if (rejectedServersRef.current.has(peerIdToCall)) { notify('The server declined the connection. Open Contacts to try again.', 'error'); return; }
         markConversationVisible(peerIdToCall);
         if (serverPeersRef.current.has(peerIdToCall)) {
           notify('The group server does not accept calls. Call the contact directly.', 'error');
@@ -4462,7 +4473,7 @@
               onRemoveContact={removeContact} onEditContact={editContact}
               onBack={() => setShowContacts(false)}
               onSelectContact={(contactPeerId) => {
-                connectToPeer(contactPeerId);
+                connectToPeer(contactPeerId, { fromContacts: true });
                 setShowContacts(false);
               }}
               ownId={peerId}
@@ -4501,6 +4512,7 @@
               unreadCounts={unreadCounts}
               mobileView={mobileView}
               setMobileView={setMobileView}
+              rejectedServers={rejectedServersRef.current}
             />
           )}
 
