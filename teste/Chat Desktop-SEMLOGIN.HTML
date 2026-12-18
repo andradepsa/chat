@@ -1053,6 +1053,11 @@
     /* Agenda com barrinha de rolagem (teste) */
     .contacts-screen { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
     .contacts-list { flex:1; min-height:0; overflow-y:auto; }
+
+    /* Botoes profissionais da agenda (teste) */
+    .peer-item .icon-btn { width:36px; height:36px; border-radius:10px; border:1px solid #d7e0ec; background:#fff; color:#52627a; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; margin-left:8px; font-size:14px; transition:background .15s,color .15s,border-color .15s; }
+    .peer-item .icon-btn:hover { background:#eef3f9; color:#0b63d6; border-color:#bcd2ee; }
+    .peer-item .icon-btn.danger:hover { background:#fdecec; color:#c62828; border-color:#f3c2c2; }
   </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>
@@ -1660,7 +1665,7 @@
     // normalização (trim + maiúsculas) e chaves React estáveis (peerId).
     //
     // PARTE 3: Tela de gerenciamento de contatos
-    const ContactsScreen = ({ contacts, onAddContact, onRemoveContact, onBack, onSelectContact, ownId }) => {
+    const ContactsScreen = ({ contacts, onAddContact, onRemoveContact, onEditContact, onBack, onSelectContact, ownId }) => {
       const [newName, setNewName] = useState('');
       const [newPeerId, setNewPeerId] = useState('');
       const [nameError, setNameError] = useState('');
@@ -1781,8 +1786,17 @@
                     {contact.name} — {contact.peerId}
                   </span>
                   <button
+                    className="icon-btn"
+                    onClick={(e) => { e.stopPropagation(); if (onEditContact) onEditContact(contact.peerId, contact.name); }}
+                    title={'Editar contato ' + contact.name}
+                    aria-label={'Editar contato ' + contact.name}
+                    data-testid="contact-edit-button"
+                  >
+                    <i className="fas fa-pen"></i>
+                  </button>
+                  <button
+                    className="icon-btn danger"
                     onClick={(e) => handleRemoveContact(contact.peerId, e)}
-                    style={{ marginLeft: '10px' }}
                     title={'Remover contato ' + contact.name}
                     aria-label={'Remover contato ' + contact.name}
                     data-testid="contact-remove-button"
@@ -3831,6 +3845,15 @@
         setContacts(updated);
       };
 
+      const editContact = (contactPeerId, currentName) => {
+        const novo = window.prompt('Editar nome do contato:', currentName || '');
+        if (novo === null) return;
+        const nome = novo.trim();
+        if (!nome) return;
+        setContacts((prev) => prev.map((c) => (c.peerId === contactPeerId ? { ...c, name: nome.slice(0, MAX_NAME_LEN) } : c)));
+        notify('Contato atualizado.', 'success');
+      };
+
       const removeContact = (contactPeerId) => {
         console.log('App: removendo contato', contactPeerId);
         setContacts((prev) => prev.filter((c) => c.peerId !== contactPeerId));
@@ -4259,7 +4282,7 @@
             <ContactsScreen
               contacts={contacts}
               onAddContact={addContact}
-              onRemoveContact={removeContact}
+              onRemoveContact={removeContact} onEditContact={editContact}
               onBack={() => setShowContacts(false)}
               onSelectContact={(contactPeerId) => {
                 connectToPeer(contactPeerId);
