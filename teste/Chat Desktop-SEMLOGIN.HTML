@@ -2855,6 +2855,7 @@
       const serverPeersRef = useRef(new Set());
       const quotaWarnedRef = useRef(false);
       const autoReconnectAtRef = useRef(new Map());
+      const rejectedServersRef = useRef(new Set());
       const silentPendingRef = useRef(new Set());
       const offlineGraceRef = useRef(new Map());
 
@@ -3092,6 +3093,24 @@
 
       const handleIncomingData = (data, fromPeer) => {
         if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+        if (data.type === 'server-reject') {
+          rejectedServersRef.current.add(fromPeer);
+          serverPeersRef.current.delete(fromPeer);
+          clearPending(fromPeer);
+          setVisiblePeers((prev) => prev.filter((pid) => pid !== fromPeer));
+          setSelectedContact((prev) => (prev === fromPeer ? null : prev));
+          const rejectedConn = pendingConnectionsRef.current.get(fromPeer);
+          if (rejectedConn) {
+            pendingConnectionsRef.current.delete(fromPeer);
+            try { rejectedConn.close(); } catch (err) { /* noop */ }
+          }
+          connectionsRef.current.filter((c) => c.peer === fromPeer).forEach((conn) => {
+            try { conn.close(); } catch (err) { /* noop */ }
+            removeConnection(conn);
+          });
+          notify('The server declined the connection. Open Contacts to try again.', 'error');
+          return;
+        }
         if (data.type === 'server-info') {
           if (!serverPeersRef.current.has(fromPeer)) {
             serverPeersRef.current.add(fromPeer);
@@ -3853,6 +3872,8 @@
       const connectToPeer = (targetId, options) => {
         const auto = !!(options && options.auto);
         const clean = String(targetId || '').trim().toUpperCase();
+        if (auto && rejectedServersRef.current.has(clean)) return false;
+        if (!auto) rejectedServersRef.current.delete(clean);
         if (!auto && isValidPeerIdFormat(clean)) markConversationVisible(clean);
         if (!isValidPeerIdFormat(clean)) {
           if (!auto) notify('ID inválido para conexão.', 'error');
@@ -3907,6 +3928,7 @@
           (contactsRef.current || []).forEach((contact, index) => {
             const target = contact && contact.peerId;
             if (!target || target === peerIdRef.current) return;
+            if (rejectedServersRef.current.has(target)) return;
             if (connectionsRef.current.some((c) => c.peer === target && c.open)) return;
             if (pendingConnectionsRef.current.has(target)) return;
             const last = autoReconnectAtRef.current.get(target) || 0;

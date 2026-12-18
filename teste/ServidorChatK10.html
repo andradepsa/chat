@@ -601,21 +601,24 @@
         }
       };
 
+      const rejectWithSignal = (conn) => {
+        try { conn.send({ type: 'server-reject' }); } catch (e) { /* canal morto */ }
+        setTimeout(() => { try { conn.close(); } catch (e) { /* noop */ } }, 300);
+      };
+
       const rejectConnection = (peerIdToReject) => {
         const conn = pendingConnectionsRef.current.get(peerIdToReject);
         if (!conn) return;
         pendingConnectionsRef.current.delete(peerIdToReject);
         setPendingConnections(Array.from(pendingConnectionsRef.current.keys()));
-        try { conn.close(); } catch (e) { /* noop */ }
+        rejectWithSignal(conn);
       };
 
       const setupConnection = (conn) => {
         // Fila de espera cheia: recusa na hora, para um monte de pedidos
         // nao derrubar o servidor.
         if (pendingConnectionsRef.current.size + connectingConnectionsRef.current.size >= MAX_PENDING_CONNECTIONS) {
-          conn.on('open', () => {
-            try { conn.close(); } catch (e) { /* noop */ }
-          });
+          conn.on('open', () => { rejectWithSignal(conn); });
           return;
         }
         connectingConnectionsRef.current.add(conn);
@@ -624,7 +627,7 @@
           connectingConnectionsRef.current.delete(conn);
           if (pendingConnectionsRef.current.size >= MAX_PENDING_CONNECTIONS &&
               pendingConnectionsRef.current.get(conn.peer) !== conn) {
-            try { conn.close(); } catch (e) { /* noop */ }
+            rejectWithSignal(conn);
             return;
           }
           // Sem excecao: mesmo quem ja foi aprovado antes espera de novo.
