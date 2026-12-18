@@ -1027,6 +1027,37 @@
     .header-buttons { margin-left:auto; flex:none; flex-wrap:wrap; }
     .header-identity .username, .header-identity .peer-id-text { color:#fff !important; }
     .header-identity .status-chip { color:#d9ffe2; border-color:rgba(255,255,255,.4); }
+
+    /* Barra unica visual impecavel (teste) */
+    .app-header { padding:10px 16px; gap:14px; }
+    .header-identity { gap:8px !important; }
+    .header-identity .username,
+    .header-identity .peer-id-text {
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:999px;
+      padding:5px 12px;
+      line-height:1.2;
+    }
+    .header-identity .username { font-weight:700; letter-spacing:.2px; }
+    .header-identity .peer-id-text b { letter-spacing:.6px; }
+    .header-identity .status-chip {
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:999px;
+      padding:5px 12px;
+    }
+    .header-buttons { gap:8px; }
+
+    /* Barra unica escala de cinza (teste) */
+    .header-identity .username { background:#5b6b7f; border-color:rgba(255,255,255,.55); }
+    .header-identity .peer-id-text { background:#7d8b9e; border-color:rgba(255,255,255,.55); }
+    .header-identity .status-chip { background:#9fb0c3; border-color:rgba(255,255,255,.55); color:#10233f; }
+
+    /* Barra unica cinza em degrade (teste) */
+    .header-identity .username { background:linear-gradient(90deg,#4b5a6d,#67788e); }
+    .header-identity .peer-id-text { background:linear-gradient(90deg,#718196,#8fa0b5); }
+    .header-identity .status-chip { background:linear-gradient(90deg,#93a5ba,#b3c2d4); }
   </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>
@@ -4423,8 +4454,7 @@
                 <span className="username" data-testid="username-display" title="Double click to edit your name" onDoubleClick={() => setEditingName(true)} style={{ color:'white', cursor:'pointer', fontSize:'14px', whiteSpace:'nowrap' }}>{userName}</span>
               )}
               <span className="peer-id-text" data-testid="peer-id-display" title="Double click to copy your ID" onDoubleClick={copyPeerId} style={{ color:'white', cursor:'pointer', fontSize:'14px', fontWeight:'normal', whiteSpace:'nowrap' }}>Seu ID: <b>{peerId || 'gerando...'}</b></span>
-              {serverStatusChip}
-            </span>
+              </span>
             <div className="header-buttons">
               <a href="ServidorChatK10.html" target="_blank" rel="noopener" className="header-button" title="Group server" aria-label="Group server" data-testid="server-button" style={{ textDecoration:'none', fontSize:'14px' }}>Server</a>
               <span data-testid="google-connection-status" role="status" title={googleConnected ? "Connected to Google. Your contacts are being saved. Double click to disconnect." : "Not connected to Google. Your contacts are not being saved. Double click to connect."} aria-label={googleConnected ? "Connected to Google" : "Not connected to Google"} onDoubleClick={() => { if (googleConnected) { if (window.confirm("Disconnect from Google?")) onDisconnect(); } else if (onReconnectGoogle) onReconnectGoogle(); }} className="header-status">{googleConnected ? '🟢' : '🟡'} Google</span>
