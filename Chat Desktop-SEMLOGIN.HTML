@@ -1119,6 +1119,11 @@
       .header-identity .username { order: 2; flex: 1 1 0; min-width: 0; max-width: 100%; display: block; height: auto; overflow: visible; text-align: center; white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; }
       .header-identity .user-name-form { order: 2; flex: 1 1 auto; min-width: 0; }
     }
+
+    /* Contraste faixa clara dos contatos no modo escuro (teste): celular e desktop */
+    .dark-mode .contacts-list .peer-item:nth-child(even) { color: #10233f; }
+    .dark-mode .contacts-list .peer-item:nth-child(even) .icon-btn { color: #33465f; border-color: #b9c9dc; }
+    .dark-mode .contacts-list .peer-item:nth-child(even) .icon-btn.danger { color: #b3261e; }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"></head>
 <body>

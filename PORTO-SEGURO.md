@@ -4,7 +4,7 @@ Versões aprovadas por Paulo Sérgio de Andrade. Sempre três portos seguros, nu
 
 ## Porto Seguro 3 — atual, aprovado em 18/12/2026
 
-Sem o título Chat K10 na interface, ID à esquerda e nome à direita no desktop e no celular, telinha do celular com conversas e contatos em outra tela, topo do celular em duas fileiras sem o título, ID à esquerda e nome inteiro na frente, aviso discreto de mensagem nova e bolinha de não lidas no celular e no computador, sem alterar a interface atual. Aprovado na página de teste e colocado em produção em 18/12/2026.
+Sem o título Chat K10 na interface, ID à esquerda e nome à direita no desktop e no celular, telinha do celular com conversas e contatos em outra tela, topo do celular em duas fileiras sem o título, ID à esquerda e nome inteiro na frente, contraste dos contatos no modo escuro corrigido, aviso discreto de mensagem nova e bolinha de não lidas no celular e no computador, sem alterar a interface atual. Aprovado na página de teste e colocado em produção em 18/12/2026.
 
 - Chat com login Google: `Chat Desktop.HTML`
 - Chat sem login: `Chat Desktop-SEMLOGIN.HTML`
