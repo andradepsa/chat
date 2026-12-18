@@ -4081,6 +4081,10 @@
             </div>
           </div>
 
+          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', margin:'4px 0' }}>
+            <span title="You are not connected to Google. Your contacts are saved only on this device. Click to enter with Google." aria-label="Not connected to Google. Click to enter with Google." onClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} style={{ fontSize:'14px', cursor:'pointer' }}>🟡</span>
+          </div>
+
           {(remoteVideoStreams.length > 0 || isLocalVideoVisible) && (
             <div className="video-container" data-testid="video-container">
               {isLocalVideoVisible && (
