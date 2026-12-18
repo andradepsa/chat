@@ -4313,7 +4313,7 @@
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
             <div className="header-buttons">
-              <button className="header-button" onClick={onDisconnect} title="Desconectar da Conta Google" aria-label="Desconectar" data-testid="google-disconnect-button">Desconectar</button>
+              <span data-testid="google-connection-status" role="status" title={googleConnected ? "Connected to Google. Your contacts are being saved. Double click to disconnect." : "Not connected to Google. Your contacts are not being saved. Double click to connect."} aria-label={googleConnected ? "Connected to Google" : "Not connected to Google"} onDoubleClick={() => { if (googleConnected) { if (window.confirm("Disconnect from Google?")) onDisconnect(); } else if (onReconnectGoogle) onReconnectGoogle(); }} style={{ cursor:'pointer', fontSize:'14px', display:'inline-flex', alignItems:'center', gap:'6px', padding:'6px 10px' }}>{googleConnected ? '🟢' : '🟡'} Google</span>
               <button
                 onClick={() => setShowContacts(true)}
                 className="header-button"
@@ -4386,12 +4386,6 @@
                 Copiar
               </button>
             </div>
-          </div>
-
-          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', margin:'4px 0' }}>
-            {googleConnected === true && <span title={"Connected to Google" + (googleEmail ? " (" + googleEmail + ")" : "") + ". Your contacts are being saved."} aria-label="Connected to Google. Your contacts are being saved." style={{ fontSize:'14px', cursor:'default' }}>🟢</span>}
-            {googleConnected === false && <span title="Not connected to Google. Your contacts are not being saved. Click to reconnect." aria-label="Not connected to Google. Click to reconnect." onClick={onReconnectGoogle} style={{ fontSize:'14px', cursor:'pointer' }}>🟡</span>}
-            {googleConnected === null && <span title="Checking your Google connection..." aria-label="Checking your Google connection" style={{ fontSize:'14px', cursor:'default' }}>⚪</span>}
           </div>
 
           {syncStatus && (

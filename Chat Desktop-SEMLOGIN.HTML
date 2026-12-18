@@ -4007,6 +4007,7 @@
           <div className="app-header">
             <h1 className="app-title">Chat K10</h1>
             <div className="header-buttons">
+              <span data-testid="google-connection-status" role="status" title="Not connected to Google. Your contacts are saved only on this device. Double click to enter with Google." aria-label="Not connected to Google" onDoubleClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} style={{ cursor:'pointer', fontSize:'14px', display:'inline-flex', alignItems:'center', gap:'6px', padding:'6px 10px' }}>🟡 Google</span>
               <button
                 onClick={() => setShowContacts(true)}
                 className="header-button"
@@ -4079,10 +4080,6 @@
                 Copiar
               </button>
             </div>
-          </div>
-
-          <div data-testid="google-connection-status" role="status" style={{ display:'flex', alignItems:'center', margin:'4px 0' }}>
-            <span title="You are not connected to Google. Your contacts are saved only on this device. Click to enter with Google." aria-label="Not connected to Google. Click to enter with Google." onClick={() => { window.location.href = 'Chat%20Desktop.HTML'; }} style={{ fontSize:'14px', cursor:'pointer' }}>🟡</span>
           </div>
 
           {(remoteVideoStreams.length > 0 || isLocalVideoVisible) && (
