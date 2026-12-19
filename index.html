@@ -27,13 +27,13 @@ header{display:flex;align-items:center;gap:14px}
 .hero img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);margin-top:36px;display:block}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .btn{padding:16px 26px;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px}
-.btn.primary{background:var(--accent);color:#fff}
+.btn.primary{background:#1f6ae1;color:#fff}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{height:100%}
-.card h3{margin:0 0 8px;font-size:18px}
+.card h2{margin:0 0 8px;font-size:18px}
 .card p,.steps ol{margin:0;color:var(--muted);line-height:1.6}
 .steps{margin-top:16px;padding:26px}
 .steps h2{margin:0 0 14px;font-size:24px}
@@ -48,13 +48,13 @@ a{color:#7db3ff}
 <header>
 <div class="logo">K10</div>
 <div class="brand">Chat K10<small>Messages, voice and video in your browser</small></div>
-</header>
+</header>  <main>
 
 <section class="hero">
 <h1>Talk to people<br>with nothing to install</h1>
 <p>Messages, audio, files, voice and video calls right in your browser. Every machine has its own ID: share yours and start talking.</p>
 <div class="cta" id="cta"></div>
-<img src="https://images.pling.com/img/00/00/84/94/30/2352294/21.jpg" alt="People talking by message, voice and video in Chat K10">
+<img src="https://images.pling.com/img/00/00/84/94/30/2352294/21.jpg" width="801" height="574" alt="People talking by message, voice and video in Chat K10">
 </section>
 
 <section class="grid" id="cards"></section>
@@ -66,7 +66,7 @@ a{color:#7db3ff}
 For groups: <a href="ServidorChatK10.html">open the group server</a>.</p>
 </section>
 
-<footer>Chat K10 · A project by Paulo Sérgio de Andrade<br><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
+</main>  <footer>Chat K10 · A project by Paulo Sérgio de Andrade<br><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
 </div>
 <script>
 try{const saved=localStorage.getItem('chatk10_entry_choice');if(saved&&!location.search.includes('choose')){location.replace(saved);}}catch(e){}
