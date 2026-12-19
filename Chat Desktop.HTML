@@ -2752,7 +2752,7 @@
       // aba do mesmo arquivo usa sessionStorage para o perfil proprio, mas
       // nao deve cair no gate pedindo login de novo.
       const savedGoogleSession = (() => {
-        try { return window.localStorage.getItem(GOOGLE_SESSION_KEY) === '1'; } catch (e) { return false; }
+        try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone || document.referrer.startsWith('app-info://platform/microsoft-store') || (window.chrome && window.chrome.webview)) { try { localStorage.setItem('chatk10_entry_choice', 'Chat Desktop.HTML'); } catch (e) {} document.cookie = 'chatk10_entry_choice=' + encodeURIComponent('Chat Desktop.HTML') + '; max-age=31536000; path=/chat/; SameSite=Lax'; } if (window.localStorage.getItem(GOOGLE_SESSION_KEY) === '1') return true; const m = document.cookie.match(/(?:^|; )chatk10_google_cookie_A=([^;]*)/); if (!m) return false; const c = JSON.parse(decodeURIComponent(m[1])); if (!c || c.session !== '1') return false; window.localStorage.setItem(GOOGLE_SESSION_KEY, '1'); if (c.email) window.localStorage.setItem(GOOGLE_EMAIL_KEY, c.email); if (c.sub) window.localStorage.setItem('chatk10_google_sub_A', c.sub); if (c.id && !window.localStorage.getItem(K.id)) window.localStorage.setItem(K.id, c.id); if (c.name && !window.localStorage.getItem(K.userName)) window.localStorage.setItem(K.userName, c.name); return true; } catch (e) { return false; }
       })();
       const hasSavedSession = savedGoogleSession &&
         !!(APP_STORAGE.getItem(K.id) || (() => { try { return window.localStorage.getItem(K.id); } catch (e) { return null; } })());
@@ -2811,7 +2811,7 @@
           .slice(0, 500)
           .map(c => ({ name: c.name.slice(0, MAX_NAME_LEN), peerId: c.peerId }));
         // Preparar o perfil antes de montar React/PeerJS evita gerar um ID novo.
-        APP_STORAGE.setItem(K.id, permanentId);
+        APP_STORAGE.setItem(K.id, permanentId); document.cookie = 'chatk10_google_cookie_A=' + encodeURIComponent(JSON.stringify({ session: '1', email: profile.email || '', sub: profile.sub || '', name: displayName || profile.name || '', id: permanentId })) + '; max-age=31536000; path=/chat/; SameSite=Lax';
         APP_STORAGE.setItem(K.userName, displayName);
         APP_STORAGE.setItem(K.contacts, JSON.stringify(contacts));
         await saveGoogleAgenda({ version: 1, permanentId, userName: displayName, contacts, updatedAt: new Date().toISOString() });
@@ -2916,7 +2916,7 @@
       const disconnect = () => {
         try { APP_STORAGE.removeItem(GOOGLE_SESSION_KEY); APP_STORAGE.removeItem(GOOGLE_EMAIL_KEY); } catch (_) {}
         try {
-          window.localStorage.removeItem(GOOGLE_SESSION_KEY);
+          window.localStorage.removeItem(GOOGLE_SESSION_KEY); document.cookie = 'chatk10_google_cookie_A=; max-age=0; path=/chat/; SameSite=Lax';
           window.localStorage.removeItem(GOOGLE_EMAIL_KEY);
           window.localStorage.removeItem(GOOGLE_TOKEN_KEY);
           window.localStorage.removeItem(GOOGLE_TOKEN_EXP_KEY);
