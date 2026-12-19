@@ -1,0 +1,18 @@
+# Auditoria do Chat K10
+
+Este arquivo registra as auditorias de software do Chat K10. A cada auditoria nova, adicione uma entrada datada, sem apagar as antigas. Auditoria só verifica, nunca altera o repositório. Correção só com aval do dono, primeiro na página de teste.
+
+## 17 e 18/12/2026 — bancada local anterior
+
+Antes da auditoria online, já havia sido feita uma bancada local registrada com ESLint, Semgrep, TypeScript, CodeQL, Sonar, Playwright, OSV, Lighthouse e axe: 0 erros nas verificações principais, bibliotecas limpas no OSV e CodeQL só com trechos de código morto, que o dono mandou não mexer, porque código funcionando não se toca só para limpar aviso. Correções já feitas antes desta auditoria: reconexão automática aos contatos salvos, duração do áudio, banner de chamada, chamada ao servidor barrada com aviso e rate-limit do servidor sem contar chunks; e o refinamento dos dois chats com simultaneidade conexão/chamada, aviso de recusa, presença, troca de ID em colisão sem login, transferência rejeitada, teto de chunk, nome do grupo e agenda Google.
+
+## 18/12/2026 — auditoria online
+
+- Alvo: https://andradepsa.github.io/chat e repositório andradepsa/chat.
+- Regra: só serviço online, gratuito e bom de verdade, sem instalar programa e sem plano pago.
+- Bateria pública: PageSpeed, WAVE, Observatory, SecurityHeaders, SSL Labs, Internet.nl, ImmuniWeb, Sucuri, W3C HTML/CSS/links, Rich Results/Schema.
+- Serviços com cadastro: GitHub CodeQL/Dependabot/Secret Scanning, SonarQube Cloud, Semgrep, Codacy, Snyk, DeepSource, Socket, WebPageTest. Renovate excluído pelo dono por alterar o repositório.
+- Resultado: nenhum erro grave.
+- Correções consolidadas (cinco): contraste do botão principal, imagem sem tamanho declarado, ordem de títulos, ausência de área principal e trava de integridade SRI nas tags externas. Cabeçalhos de segurança ficaram como limitação do GitHub Pages.
+- As correções foram feitas primeiro na página de teste, com cópia de segurança, aprovadas pelo dono e depois subidas para produção em index.html e ServidorChatK10.html. Ressalva honesta: as quatro tags do Firebase ficam nas páginas do Chat e ainda não receberam a trava em produção.
+- Porto seguro registrado no PORTO-SEGURO.md, mantendo sempre três versões.
