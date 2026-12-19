@@ -69,7 +69,7 @@ For groups: <a href="ServidorChatK10.html">open the group server</a>.</p>
 </main>  <footer>Chat K10 · A project by Paulo Sérgio de Andrade<br><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
 </div>
 <script>
-try{const saved=localStorage.getItem('chatk10_entry_choice');if(saved&&!location.search.includes('choose')){location.replace(saved);}}catch(e){}
+try{const m=document.cookie.match(/(?:^|; )chatk10_entry_choice=([^;]*)/);const saved=localStorage.getItem('chatk10_entry_choice')||(m&&decodeURIComponent(m[1]));if(saved&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone||document.referrer.startsWith('app-info://platform/microsoft-store')||(window.chrome&&window.chrome.webview))&&!location.search.includes('choose')){location.replace(saved);}}catch(e){}
 const buttons=[
 ["Enter without login","Chat%20Desktop-SEMLOGIN.HTML","primary"],
 ["Enter with Google account","Chat%20Desktop.HTML","ghost"]
@@ -86,7 +86,7 @@ const steps=[
 "Open the conversation and talk by message, audio, file, voice or video."
 ];
 const make=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el;};
-document.getElementById("cta").append(...buttons.map(([text,href,kind])=>{const a=make("a","btn "+kind,text);a.href=href;a.onclick=()=>{try{localStorage.setItem('chatk10_entry_choice',href);}catch(e){}};return a;}));
+document.getElementById("cta").append(...buttons.map(([text,href,kind])=>{const a=make("a","btn "+kind,text);a.href=href;a.onclick=()=>{try{localStorage.setItem('chatk10_entry_choice',href);}catch(e){} document.cookie='chatk10_entry_choice='+encodeURIComponent(href)+'; max-age=31536000; path=/chat/; SameSite=Lax';};return a;}));
 document.getElementById("cards").append(...cards.map(([title,text])=>{const card=make("div","panel card");card.append(make("h3","",title),make("p","",text));return card;}));
 document.getElementById("steps").append(...steps.map(text=>make("li","",text)));
 
