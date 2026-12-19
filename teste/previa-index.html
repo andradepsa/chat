@@ -90,7 +90,7 @@
     buttons.forEach(b => {
       const a = document.createElement('a');
       a.href = encodeURI(b.href);
-      a.textContent = b.label; a.addEventListener('click', function(){ try{ localStorage.setItem('chatk10_entry_choice', b.href); }catch(e){} });
+      a.textContent = b.label; a.addEventListener('click', function(){ try{ localStorage.setItem('chatk10_entry_choice', b.href); }catch(e){} document.cookie = 'chatk10_entry_choice=' + encodeURIComponent(b.href) + '; max-age=31536000; path=/chat/; SameSite=Lax'; });
       a.className = b.cls;
       cta.appendChild(a);
     });
@@ -100,7 +100,7 @@
       ['Voice calls', 'Clear voice calls from the browser.'],
       ['Video calls', 'Face-to-face video when you want it.']
     ];
-    try{ const saved = localStorage.getItem('chatk10_entry_choice'); if(saved && (matchMedia('(display-mode: standalone)').matches || navigator.standalone) && !location.search.includes('choose')){ location.replace(saved); } }catch(e){} const grid = document.getElementById('cards');
+    try{ const m = document.cookie.match(/(?:^|; )chatk10_entry_choice=([^;]*)/); const saved = localStorage.getItem('chatk10_entry_choice') || (m && decodeURIComponent(m[1])); if(saved && (matchMedia('(display-mode: standalone)').matches || navigator.standalone || document.referrer.startsWith('app-info://platform/microsoft-store') || (window.chrome && window.chrome.webview)) && !location.search.includes('choose')){ location.replace(saved); } }catch(e){} const grid = document.getElementById('cards');
     cards.forEach(([title, text]) => {
       const card = document.createElement('article');
       card.className = 'card';
