@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Chat K10 — messages, voice and video in your browser</title>
-  <meta name="description" content="Chat K10: messages, voice and video in your browser. Every machine has its own ID; share yours and start talking, with nothing to install." />
+  <title>Chat K10 — messages, voice and video calls</title>
+  <meta name="description" content="Chat K10: messages, audio, files, voice and video calls in the browser. Every machine has an ID: share yours and start talking." />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta name="theme-color" content="#0b3b66" />
   <link rel="icon" href="../icon-192.png" />
@@ -14,42 +14,40 @@
   <meta property="og:description" content="Messages, voice and video in your browser." />
   <meta property="og:image" content="https://images.pling.com/img/00/00/84/94/30/2352294/21.jpg" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Chat K10","url":"https://andradepsa.github.io/chat/","applicationCategory":"CommunicationApplication","operatingSystem":"Web browser","description":"Messages, voice and video in your browser. Every machine has its own ID; share yours and start talking, with nothing to install.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Chat K10","url":"https://andradepsa.github.io/chat/","applicationCategory":"CommunicationApplication","operatingSystem":"Web browser","description":"Messages, audio, files, voice and video calls in the browser. Every machine has an ID: share yours and start talking.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
   </script>
   <style>
-    :root{--accent:#2f7cf6;--ink:#f4f8ff;--muted:#b9c9de;--line:#243a56;--bg:#081426;--bg2:#0b1d35;--card:#10233c}
+    :root{--accent:#2f7cf6;--ink:#10233c;--muted:#5a6b82;--line:#dbe6f3;--bg:#f4f8fd;--card:#fff}
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(900px 520px at 50% -120px,#16345e 0%,var(--bg) 58%) fixed,var(--bg);line-height:1.55}
-    .wrap{max-width:1040px;margin:0 auto;padding:26px 18px 56px}
-    header{display:flex;align-items:center;gap:12px;padding:6px 0 30px}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 56px}
+    header{display:flex;align-items:center;gap:12px;padding:6px 0 34px}
     .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0aa38a,var(--accent));display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px;letter-spacing:.02em}
     .brand{font-weight:800;font-size:20px;line-height:1.1}
     .brand small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
-    .hero{text-align:center;max-width:760px;margin:0 auto}
-    .hero h1{font-size:46px;line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
-    .hero p{color:var(--muted);margin:0 auto 28px;font-size:18px;max-width:620px}
-    .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-    .btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03);transition:transform .15s ease,border-color .15s ease,background .15s ease}
-    .btn:hover{transform:translateY(-1px);border-color:#3a5a82}
-    .btn.primary{background:#1f6ae1;color:#fff;border-color:#1f6ae1;box-shadow:0 10px 26px rgba(47,124,246,.35)}
-    .btn.primary:hover{background:#2f7cf6;border-color:#2f7cf6}
-    .shot{display:block;width:100%;max-width:880px;height:auto;margin:44px auto 0;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-    .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:20px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+    .hero h1{font-size:44px;line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
+    .hero p{color:var(--muted);margin:0 0 28px;font-size:18px}
+    .cta{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff}
+    .btn.primary{background:#1f6ae1;color:#fff;border-color:#1f6ae1}
+    .shot{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(16,35,60,.14)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
     .card .ico{font-size:24px;line-height:1;margin-bottom:10px}
     .card h2{margin:0 0 8px;font-size:17px}
     .card p{margin:0;color:var(--muted);font-size:15px}
-    .panel{margin-top:22px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px}
+    .panel{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
     .panel h2{margin:0 0 12px;font-size:22px}
     .panel ol{margin:0;padding-left:22px;color:var(--muted)}
     .panel li{margin:6px 0}
     .panel p{color:var(--muted);margin:14px 0 0}
-    a{color:#7db3ff}
+    a{color:var(--accent)}
     footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
     footer nav{display:flex;gap:16px}
     footer a{text-decoration:none}
     footer a:hover{text-decoration:underline}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:640px){.hero h1{font-size:34px}.grid{grid-template-columns:1fr}.cta .btn{width:100%;text-align:center}}
   </style>
 </head>
@@ -61,14 +59,16 @@
     </header>
     <main>
       <section class="hero">
-        <h1 id="heroTitle">Talk to people with nothing to install</h1>
-        <p id="heroText">Messages, audio, files, voice and video calls right in your browser. Every machine has its own ID: share yours and start talking.</p>
-        <div class="cta" id="cta"></div>
+        <div>
+          <h1 id="heroTitle">Messages, voice and video calls</h1>
+          <p id="heroText">Talk to people without installing anything. Every machine has an ID: share yours and start talking.</p>
+          <div class="cta" id="cta"></div>
+        </div>
         <img class="shot" src="https://images.pling.com/img/00/00/84/94/30/2352294/21.jpg" alt="People talking by message, voice and video in Chat K10" width="801" height="574" />
       </section>
       <section class="grid" id="cards"></section>
       <section class="panel">
-        <h2 id="howTitle">How it works</h2>
+        <h2 id="howTitle">How to start</h2>
         <ol id="howList"></ol>
         <p id="howNote"></p>
         <p id="groupNote"></p>
@@ -88,49 +88,51 @@
   var T = {
     en: {
       tagline: 'Messages, voice and video in your browser',
-      heroTitle: 'Talk to people with nothing to install',
-      heroText: 'Messages, audio, files, voice and video calls right in your browser. Every machine has its own ID: share yours and start talking.',
+      heroTitle: 'Messages, voice and video calls',
+      heroText: 'Talk to people without installing anything. Every machine has an ID: share yours and start talking.',
       buttons: [
-        { href: 'Chat Desktop-SEMLOGIN.HTML', label: 'Enter without login', primary: true },
-        { href: 'Chat Desktop.HTML', label: 'Enter with Google account' }
+        { href: 'Chat Desktop.HTML', label: 'Sign in with Google', primary: true },
+        { href: 'Chat Desktop-SEMLOGIN.HTML', label: 'Enter without login' },
+        { href: 'ServidorChatK10.html', label: 'Group server' }
       ],
       cards: [
-        { ico: '💬', title: 'Direct between people', text: 'Chats and calls go from browser to browser, with no installed program and no required sign-up.' },
-        { ico: '🎥', title: 'Voice, video and files', text: 'Send text, record audio, share files and call by voice or video in the same conversation.' },
-        { ico: '👥', title: 'Groups', text: 'With the group server running, several people chat together. Calls stay direct.' },
-        { ico: '📇', title: 'Contacts with Google', text: 'Sign in with your Google account and keep your contacts organized for one-tap calling.' }
+        { ico: '💬', title: 'Messages and audio', text: 'Chat by text or voice message, with files and photos.' },
+        { ico: '🎥', title: 'Voice and video calls', text: 'Call by voice or video directly from the conversation.' },
+        { ico: '👥', title: 'Groups', text: 'Open the group server and talk with several people at once.' },
+        { ico: '🔑', title: 'Your own ID', text: 'Every machine has an ID. Share yours so people can find you.' }
       ],
-      howTitle: 'How it works',
+      howTitle: 'How to start',
       how: [
-        'Open the chat and see your ID.',
-        'Give your ID to the other person, or type theirs.',
-        'Open the conversation and talk by message, audio, file, voice or video.'
+        'Enter with Google or without login.',
+        'Copy your ID and send it to the other person.',
+        'Or type the other person ID to start the conversation.'
       ],
-      howNote: 'During a call, stay on the chat page. Leaving the tab can drop the connection.',
-      groupNote: 'For groups: <a href="ServidorChatK10.html">open the group server</a>.'
+      howNote: 'Nothing to install: it runs in the browser, on computer or phone.',
+      groupNote: 'For groups, open the group server and share the room link.'
     },
     pt: {
       tagline: 'Mensagens, voz e vídeo no seu navegador',
-      heroTitle: 'Fale com pessoas sem instalar nada',
-      heroText: 'Mensagens, áudios, arquivos, chamadas de voz e vídeo direto no navegador. Cada máquina tem seu ID: compartilhe o seu e comece a conversar.',
+      heroTitle: 'Mensagens, chamadas de voz e vídeo',
+      heroText: 'Fale com pessoas sem instalar nada. Cada máquina tem um ID: compartilhe o seu e comece a conversar.',
       buttons: [
-        { href: 'Chat Desktop-SEMLOGIN.HTML', label: 'Entrar sem login', primary: true },
-        { href: 'Chat Desktop.HTML', label: 'Entrar com conta Google' }
+        { href: 'Chat Desktop.HTML', label: 'Entrar com Google', primary: true },
+        { href: 'Chat Desktop-SEMLOGIN.HTML', label: 'Entrar sem login' },
+        { href: 'ServidorChatK10.html', label: 'Servidor de grupo' }
       ],
       cards: [
-        { ico: '💬', title: 'Direto entre pessoas', text: 'Conversas e chamadas vão de navegador a navegador, sem programa instalado e sem cadastro obrigatório.' },
-        { ico: '🎥', title: 'Voz, vídeo e arquivos', text: 'Envie texto, grave áudio, compartilhe arquivos e ligue por voz ou vídeo na mesma conversa.' },
-        { ico: '👥', title: 'Grupos', text: 'Com o servidor de grupo ligado, várias pessoas conversam juntas. As chamadas continuam diretas.' },
-        { ico: '📇', title: 'Contatos com Google', text: 'Entre com sua conta Google e mantenha seus contatos organizados para ligar com um toque.' }
+        { ico: '💬', title: 'Mensagens e áudio', text: 'Converse por texto ou mensagem de voz, com arquivos e fotos.' },
+        { ico: '🎥', title: 'Chamadas de voz e vídeo', text: 'Ligue por voz ou vídeo direto da conversa.' },
+        { ico: '👥', title: 'Grupos', text: 'Abra o servidor de grupo e fale com várias pessoas ao mesmo tempo.' },
+        { ico: '🔑', title: 'Seu ID próprio', text: 'Cada máquina tem um ID. Compartilhe o seu para as pessoas te encontrarem.' }
       ],
-      howTitle: 'Como funciona',
+      howTitle: 'Como começar',
       how: [
-        'Abra o chat e veja seu ID.',
-        'Passe seu ID para a outra pessoa, ou digite o dela.',
-        'Abra a conversa e fale por mensagem, áudio, arquivo, voz ou vídeo.'
+        'Entre com Google ou sem login.',
+        'Copie seu ID e envie para a outra pessoa.',
+        'Ou digite o ID da outra pessoa para começar a conversa.'
       ],
-      howNote: 'Durante a chamada, fique na página do chat. Sair da aba pode derrubar a conexão.',
-      groupNote: 'Para grupos: <a href="ServidorChatK10.html">abra o servidor de grupo</a>.'
+      howNote: 'Nada para instalar: funciona no navegador, no computador ou no celular.',
+      groupNote: 'Para grupos, abra o servidor de grupo e compartilhe o link da sala.'
     }
   };
   var lang = (navigator.language || 'en').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
@@ -141,18 +143,16 @@
   document.getElementById('heroText').textContent = t.heroText;
   document.getElementById('howTitle').textContent = t.howTitle;
   document.getElementById('howNote').textContent = t.howNote;
-  document.getElementById('groupNote').innerHTML = t.groupNote;
+  document.getElementById('groupNote').textContent = t.groupNote;
   var cta = document.getElementById('cta');
   t.buttons.forEach(function(b){
     var a = document.createElement('a');
     a.className = 'btn' + (b.primary ? ' primary' : '');
     a.href = b.href;
-    a.textContent = b.label;
-    a.addEventListener('click', function(){ try{ localStorage.setItem('chatk10_entry_choice', b.href); }catch(e){} document.cookie = 'chatk10_entry_choice=' + encodeURIComponent(b.href) + '; max-age=31536000; path=/chat/; SameSite=Lax'; });
+    a.textContent = b.label; a.addEventListener('click', function(){ try{ localStorage.setItem('chatk10_entry_choice', b.href); }catch(e){} document.cookie = 'chatk10_entry_choice=' + encodeURIComponent(b.href) + '; max-age=31536000; path=/chat/; SameSite=Lax'; });
     cta.appendChild(a);
   });
-  try{ const m = document.cookie.match(/(?:^|; )chatk10_entry_choice=([^;]*)/); const saved = localStorage.getItem('chatk10_entry_choice') || (m && decodeURIComponent(m[1])); if(saved && (matchMedia('(display-mode: standalone)').matches || navigator.standalone || document.referrer.startsWith('app-info://platform/microsoft-store') || (window.chrome && window.chrome.webview)) && !location.search.includes('choose')){ location.replace(saved); } }catch(e){}
-  var grid = document.getElementById('cards');
+  try{ const m = document.cookie.match(/(?:^|; )chatk10_entry_choice=([^;]*)/); const saved = localStorage.getItem('chatk10_entry_choice') || (m && decodeURIComponent(m[1])); if(saved && (matchMedia('(display-mode: standalone)').matches || navigator.standalone || document.referrer.startsWith('app-info://platform/microsoft-store') || (window.chrome && window.chrome.webview)) && !location.search.includes('choose')){ location.replace(saved); } }catch(e){} const grid = document.getElementById('cards');
   t.cards.forEach(function(c){
     var d = document.createElement('article');
     d.className = 'card';
