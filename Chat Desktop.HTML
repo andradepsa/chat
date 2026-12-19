@@ -2775,7 +2775,7 @@
         setGoogleConnected(true);
         const markSession = () => {
           APP_STORAGE.setItem(GOOGLE_SESSION_KEY, '1');
-          APP_STORAGE.setItem(GOOGLE_EMAIL_KEY, profile.email || '');
+          APP_STORAGE.setItem(GOOGLE_EMAIL_KEY, profile.email || ''); document.cookie = 'chatk10_google_cookie_A=' + encodeURIComponent(JSON.stringify({ session: '1', email: profile.email || '', sub: profile.sub || '', name: profile.name || '', id: (APP_STORAGE.getItem(K.id) || window.localStorage.getItem(K.id) || '') })) + '; max-age=31536000; path=/chat/; SameSite=Lax';
           try {
             window.localStorage.setItem(GOOGLE_SESSION_KEY, '1');
             window.localStorage.setItem(GOOGLE_EMAIL_KEY, profile.email || '');
