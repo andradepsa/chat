@@ -16,3 +16,9 @@ Antes da auditoria online, já havia sido feita uma bancada local registrada com
 - Correções consolidadas (cinco): contraste do botão principal, imagem sem tamanho declarado, ordem de títulos, ausência de área principal e trava de integridade SRI nas tags externas. Cabeçalhos de segurança ficaram como limitação do GitHub Pages.
 - As correções foram feitas primeiro na página de teste, com cópia de segurança, aprovadas pelo dono e depois subidas para produção em index.html e ServidorChatK10.html. Ressalva honesta: as quatro tags do Firebase ficam nas páginas do Chat e ainda não receberam a trava em produção.
 - Porto seguro registrado no PORTO-SEGURO.md, mantendo sempre três versões.
+
+## 18/12/2026 — decisão do dono: sem trava de integridade no código
+
+- O dono decidiu que não tem que ter trava de integridade (SRI) no código, porque ele atualiza direto; a trava foi removida de `teste/ServidorChatK10.html` (5 tags) e de `ServidorChatK10.html` da produção (1 tag), removendo somente os atributos `integrity` e `crossorigin` adicionados nesta correção, sem tocar em nenhuma outra linha e sem trocar versão.
+- Nas páginas do Chat em teste nenhuma trava chegou a ser confirmada nesta etapa, portanto não houve o que remover nelas.
+- As demais correções aprovadas (contraste do botão, tamanho da imagem, ordem de títulos e área principal) permanecem como estão.
