@@ -28,3 +28,9 @@ Antes da auditoria online, já havia sido feita uma bancada local registrada com
 - Subida para produção autorizada pelo dono como **teste de produção**, para provar no programa instalado se abre direto já logado; ainda **não é versão final aprovada**.
 - Correções subidas, já testadas antes na página de teste: entrada só pula direto no aplicativo instalado (página comum fica na apresentação), escolha guardada em `localStorage` + cookie de 1 ano, e sessão/perfil do Google com reserva em cookie de longa duração, reposição ao abrir e logout expirando o cookie, sem token em cookie.
 - Visual da página de apresentação não foi alterado.
+
+## 18/12/2026 — versão aprovada como produção
+
+- O dono testou no aparelho dele e confirmou: o aplicativo instalado carrega direto no aplicativo, não puxa mais a página inicial; pelo site comum fica na apresentação; recarregar dentro do aplicativo continua no aplicativo.
+- Com isso, sai a palavra teste: esta versão fica **aprovada como produção**, a terceira versão de produção aprovada.
+- Registrada como porto atual no `PORTO-SEGURO.md`, mantendo exatamente três portos seguros.
