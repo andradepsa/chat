@@ -22,3 +22,9 @@ Antes da auditoria online, já havia sido feita uma bancada local registrada com
 - O dono decidiu que não tem que ter trava de integridade (SRI) no código, porque ele atualiza direto; a trava foi removida de `teste/ServidorChatK10.html` (5 tags) e de `ServidorChatK10.html` da produção (1 tag), removendo somente os atributos `integrity` e `crossorigin` adicionados nesta correção, sem tocar em nenhuma outra linha e sem trocar versão.
 - Nas páginas do Chat em teste nenhuma trava chegou a ser confirmada nesta etapa, portanto não houve o que remover nelas.
 - As demais correções aprovadas (contraste do botão, tamanho da imagem, ordem de títulos e área principal) permanecem como estão.
+
+## 18/12/2026 — teste de produção autorizado pelo dono
+
+- Subida para produção autorizada pelo dono como **teste de produção**, para provar no programa instalado se abre direto já logado; ainda **não é versão final aprovada**.
+- Correções subidas, já testadas antes na página de teste: entrada só pula direto no aplicativo instalado (página comum fica na apresentação), escolha guardada em `localStorage` + cookie de 1 ano, e sessão/perfil do Google com reserva em cookie de longa duração, reposição ao abrir e logout expirando o cookie, sem token em cookie.
+- Visual da página de apresentação não foi alterado.
