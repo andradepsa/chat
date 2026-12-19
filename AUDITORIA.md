@@ -34,3 +34,9 @@ Antes da auditoria online, já havia sido feita uma bancada local registrada com
 - O dono testou no aparelho dele e confirmou: o aplicativo instalado carrega direto no aplicativo, não puxa mais a página inicial; pelo site comum fica na apresentação; recarregar dentro do aplicativo continua no aplicativo.
 - Com isso, sai a palavra teste: esta versão fica **aprovada como produção**, a terceira versão de produção aprovada.
 - Registrada como porto atual no `PORTO-SEGURO.md`, mantendo exatamente três portos seguros.
+
+## 18/12/2026 — teste de produção: ícone de carregando na entrada
+
+- Subida para produção autorizada pelo dono como **teste de produção**, ainda **não é versão final aprovada**. A produção anterior já está aprovada, não está mais como teste.
+- Mesmo programinha feito antes na página de teste: na entrada, só um ícone de carregando simples por três segundos enquanto confere escolha guardada e aplicativo instalado; se for pular, pula sem mostrar a apresentação; se não for pular, mostra a apresentação depois. Visual intacto.
+- Portos seguros não foram alterados nesta subida.
